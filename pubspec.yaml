@@ -1,0 +1,72 @@
+name: polilingo
+description: "PoliLingo - Yabancı öğrenciler için çok dilli rehber ve destek platformu"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # UI & Icons
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10+1
+  lottie: ^3.1.2
+  shimmer: ^3.0.0
+
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^14.2.7
+
+  # Localization
+  easy_localization: ^3.0.7
+
+  # Local Storage
+  shared_preferences: ^2.3.2
+  hive_flutter: ^1.1.0
+
+  # Networking
+  dio: ^5.7.0
+
+  # UI Components
+  smooth_page_indicator: ^1.2.0+3
+  flutter_staggered_animations: ^1.1.1
+  cached_network_image: ^3.4.1
+  flutter_chat_bubble: ^2.0.2
+  url_launcher: ^6.3.0
+  intl: ^0.20.2
+
+  # Utilities
+  uuid: ^4.4.2
+  timeago: ^3.7.0
+  firebase_core: ^5.0.0
+  firebase_auth: ^7.0.0
+  image_picker: ^1.2.4
+  firebase_storage: ^14.0.0
+  cloud_firestore: ^7.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  riverpod_generator: ^2.4.3
+  build_runner: ^2.4.12
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/translations/
+    - assets/animations/
+

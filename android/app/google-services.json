@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "453974907192",
+    "project_id": "polilingo-4a22e",
+    "storage_bucket": "polilingo-4a22e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:453974907192:android:43284d5b2145e5265149cd",
+        "android_client_info": {
+          "package_name": "com.polilingo.polilingo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDUyOoyhzAC-Tp7G2ntf2WFfGLuljIZH5E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
