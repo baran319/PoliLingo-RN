@@ -49,7 +49,7 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
 - [ ] Aşama 4 (parça parça, her parça sonunda test+commit):
   - [x] 4A guides + guide detail (`src/features/guides/`, `AppHeader` bileşeni)
   - [x] 4B buddy + buddy detail (`src/features/buddy/`, veri `src/data/buddies.ts`; Message/Connect/Save butonları Flutter'da da işlevsiz)
-  - [ ] 4C city guide (+ student spots, phrase cards)
+  - [x] 4C city guide (`src/features/cityGuide/`, veri `src/data/cities.ts`; student_spots canlı liste + öneri formu; `expo-clipboard`, `@react-native-community/datetimepicker` eklendi). Phrase cards bileşeni (`src/features/phrases/`) hazır ama Flutter'da SOS ekranında kullanılıyor, 4D'de bağlanacak
   - [ ] 4D SOS, AI (mock sohbet), community (Home 'Hızlı Erişim' kartlarına eklenecek; Flutter'da hiçbir yerden erişilemiyordu)
 
 ## Notlar
