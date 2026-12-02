@@ -48,7 +48,7 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
   - Rehber verisi tamamı `src/data/guides.ts` (GUIDES, progressKey, contentKey)
 - [ ] Aşama 4 (parça parça, her parça sonunda test+commit):
   - [x] 4A guides + guide detail (`src/features/guides/`, `AppHeader` bileşeni)
-  - [ ] 4B buddy + buddy detail
+  - [x] 4B buddy + buddy detail (`src/features/buddy/`, veri `src/data/buddies.ts`; Message/Connect/Save butonları Flutter'da da işlevsiz)
   - [ ] 4C city guide (+ student spots, phrase cards)
   - [ ] 4D SOS, AI (mock sohbet), community (Home 'Hızlı Erişim' kartlarına eklenecek; Flutter'da hiçbir yerden erişilemiyordu)
 
