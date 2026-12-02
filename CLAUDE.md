@@ -32,18 +32,15 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
 - Storage: `profile_photos/{uid}/profile`
 
 ## Rotalar (Flutter router)
-`/splash /language /onboarding /login /register /buddy/:id /guide/:id /city-guide` + sekmeler `/home /ai /buddy /guides /sos`
+`/splash /language /onboarding /login /register /buddy/:id /guide/:id /city-guide /community` + sekmeler `/home /ai /buddy /guides /sos`
 
 ## Durum
 - [x] Aşama 1: kurulum, tema, i18n, Firebase, auth servisi (ekran yok)
 - [x] Aşama 2: splash, dil seçimi, onboarding, login (🌐 dil butonu dahil), register
   - Açılış akışı: ilk açılış splash→language→onboarding→login; sonra oturum varsa /home, yoksa /login (`onboarding_done` AsyncStorage anahtarı)
-  - `/home` GEÇİCİ ekran (kullanıcı adı + çıkış); gerçek Home Aşama 3'te `src/app/home.tsx` yerine sekmeli yapı gelecek
-  - `/dev-check` Aşama 1 kurulum test ekranı (tema/i18n/Firebase kontrolü)
 - [x] Aşama 3: alt sekmeli yapı + Home
-  - `src/app/(tabs)/` (`expo-router/js-tabs` + özel `TabBar`): home gerçek; ai, buddy, guides, sos `ComingSoon` yer tutucu (Aşama 4)
+  - `src/app/(tabs)/` (`expo-router/js-tabs` + özel `TabBar`): home, ai, buddy, guides, sos (Aşama 3-4'te dolduruldu)
   - Home: selamlama, ipucu, hızlı erişim, canlı ilerleme (`users/{uid}.progress`), duyurular, profil çekmecesi (`src/features/home/`)
-  - Yer tutucu rotalar: `/city-guide`, `/guide/[id]` (Aşama 4'te gerçekleri gelecek)
   - Dil değiştirme: login 🌐 (`from=login`) ve profil çekmecesi "Dil · <ad>" satırı (`from=home`) `/language` ekranını açar, seçimden sonra geri döner. Etiket anahtarı `language.title`; dil listesi `src/i18n/languages.ts`
   - Rehber verisi tamamı `src/data/guides.ts` (GUIDES, progressKey, contentKey)
 - [ ] Aşama 4 (parça parça, her parça sonunda test+commit):
@@ -51,6 +48,8 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
   - [x] 4B buddy + buddy detail (`src/features/buddy/`, veri `src/data/buddies.ts`; Message/Connect/Save butonları Flutter'da da işlevsiz)
   - [x] 4C city guide (`src/features/cityGuide/`, veri `src/data/cities.ts`; student_spots canlı liste + öneri formu; `expo-clipboard`, `@react-native-community/datetimepicker` eklendi). Phrase cards bileşeni (`src/features/phrases/`) hazır ama Flutter'da SOS ekranında kullanılıyor, 4D'de bağlanacak
   - [x] 4D SOS (`(tabs)/sos.tsx`, ifade kartları burada), AI (`(tabs)/ai.tsx`, sahte sohbet 1.4 sn gecikme + anahtar kelime yanıtı), Community (`src/app/community.tsx`, veri `src/data/community.ts`; Home 'Hızlı Erişim'de kart)
+
+- [x] Aşama 5: toparlama (dev-check ve ComingSoon silindi, README.md yazıldı, genel kontrol)
 
 ## Notlar
 - Arapça RTL: `I18nManager.forceRTL` tam etki için uygulama yeniden başlatması ister.

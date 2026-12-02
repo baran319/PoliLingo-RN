@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { TurkishPhraseCards } from '@/features/phrases/TurkishPhraseCards';
+import { showToast } from '@/store/toastStore';
 import { AppColors, FontFamily } from '@/theme';
 
 const NUMBERS = [
@@ -25,11 +26,12 @@ const HOSPITALS = [
 
 const TIPS = ['sos.tip_passport', 'sos.tip_emergency_numbers', 'sos.tip_address', 'sos.tip_insurance', 'sos.tip_public_hospital'];
 
-const call = (number: string) => Linking.openURL(`tel:${number.replace(/\s/g, '')}`).catch(() => {});
 
 export default function SosScreen() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const call = (number: string) =>
+    Linking.openURL(`tel:${number.replace(/\s/g, '')}`).catch(() => showToast(t('city_guide.link_error')));
 
   return (
     <View style={styles.screen}>
