@@ -40,9 +40,14 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
   - Açılış akışı: ilk açılış splash→language→onboarding→login; sonra oturum varsa /home, yoksa /login (`onboarding_done` AsyncStorage anahtarı)
   - `/home` GEÇİCİ ekran (kullanıcı adı + çıkış); gerçek Home Aşama 3'te `src/app/home.tsx` yerine sekmeli yapı gelecek
   - `/dev-check` Aşama 1 kurulum test ekranı (tema/i18n/Firebase kontrolü)
-- [ ] Aşama 3: alt sekmeli yapı + Home
+- [x] Aşama 3: alt sekmeli yapı + Home
+  - `src/app/(tabs)/` (`expo-router/js-tabs` + özel `TabBar`): home gerçek; ai, buddy, guides, sos `ComingSoon` yer tutucu (Aşama 4)
+  - Home: selamlama, ipucu, hızlı erişim, canlı ilerleme (`users/{uid}.progress`), duyurular, profil çekmecesi (`src/features/home/`)
+  - Yer tutucu rotalar: `/city-guide`, `/guide/[id]` (Aşama 4'te gerçekleri gelecek)
+  - Rehber verisi tamamı `src/data/guides.ts` (GUIDES, progressKey, contentKey)
 - [ ] Aşama 4: guides + guide detail, buddy + buddy detail, city guide (+ student spots, phrase cards), community, AI, SOS
 
 ## Notlar
 - Arapça RTL: `I18nManager.forceRTL` tam etki için uygulama yeniden başlatması ister.
+- fr.json ve es.json Flutter'da da eksik (217 anahtar en'e düşüyor); çeviri tamamlanmadı.
 - Flutter'daki kullanılmayan paketler (dio, hive, shimmer, uuid, timeago) taşınmadı.
