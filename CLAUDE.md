@@ -19,7 +19,8 @@ Eski Flutter kodu `flutter-legacy/` altında referans olarak duruyor (silme, de�
 - `src/app/` expo-router rotaları · `src/theme/` renk/tipografi (Flutter `app_theme.dart` ile aynı)
 - `src/i18n/` i18next + `locales/*.json` (Flutter çevirileri aynen; `{param}` interpolation)
 - `src/lib/firebase.ts` Firebase JS SDK (Auth + AsyncStorage persistence, Firestore, Storage)
-- `src/features/<ozellik>/` ekran ve servisler · yol takma adı `@/` = `src/`
+- `src/components/` ortak UI (Button, TextField, SearchablePickerSheet, ToastHost) · `src/store/` zustand (authStore, toastStore) · `src/data/` sabit listeler
+- `src/features/<ozellik>/` servisler · yol takma adı `@/` = `src/`
 - Firebase config `.env` içinde (`EXPO_PUBLIC_FIREBASE_*`, git'e girmez; şablon `.env.example`). Kaynak: Flutter `web` config, proje `polilingo-4a22e`.
 
 ## Kütüphane karşılıkları
@@ -35,7 +36,10 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
 
 ## Durum
 - [x] Aşama 1: kurulum, tema, i18n, Firebase, auth servisi (ekran yok)
-- [ ] Aşama 2: splash, dil seçimi, onboarding, login, register
+- [x] Aşama 2: splash, dil seçimi, onboarding, login (🌐 dil butonu dahil), register
+  - Açılış akışı: ilk açılış splash→language→onboarding→login; sonra oturum varsa /home, yoksa /login (`onboarding_done` AsyncStorage anahtarı)
+  - `/home` GEÇİCİ ekran (kullanıcı adı + çıkış); gerçek Home Aşama 3'te `src/app/home.tsx` yerine sekmeli yapı gelecek
+  - `/dev-check` Aşama 1 kurulum test ekranı (tema/i18n/Firebase kontrolü)
 - [ ] Aşama 3: alt sekmeli yapı + Home
 - [ ] Aşama 4: guides + guide detail, buddy + buddy detail, city guide (+ student spots, phrase cards), community, AI, SOS
 
