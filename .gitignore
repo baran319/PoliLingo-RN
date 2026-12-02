@@ -43,3 +43,14 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Expo
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.env
+*.tsbuildinfo
+npm-debug.*
+.metro-health-check*

@@ -1,0 +1,44 @@
+# PoliLingo (React Native + Expo)
+
+Yabancı öğrenciler için çok dilli rehber uygulaması. Flutter'dan React Native + Expo (TypeScript) ile yeniden yazılıyor. Expo Go ile test edilir; Flutter ve Android Studio kullanılmaz.
+
+Eski Flutter kodu `flutter-legacy/` altında referans olarak duruyor (silme, değiştirme).
+
+## Çalışma kuralları
+- Her aşamadan önce Türkçe kısa plan anlat, onay bekle. Aşama sonunda özetle ve commit atmak isteyip istemediğini sor.
+- `git push` yalnızca kullanıcı "push yap" derse, yalnızca `origin` (baran319/PoliLingo-RN) remote'una. `enes` remote'una asla push yapma, dokunma.
+- Dosya silmeden önce sor.
+- Paket eklerken her zaman `npx expo install`. Yalnızca Expo Go'da çalışan kütüphaneler. `@react-native-firebase` KULLANMA.
+- Her aşama sonunda `npx tsc --noEmit` ve `npx expo lint`.
+- Expo API'leri sık değişir: kod yazmadan önce `https://docs.expo.dev/versions/v<major>.0.0/` dokümanına bak.
+
+## Komutlar
+`npx expo start` (aynı Wi-Fi) · `npx expo start --tunnel` · `npx tsc --noEmit` · `npx expo lint`
+
+## Yapı
+- `src/app/` expo-router rotaları · `src/theme/` renk/tipografi (Flutter `app_theme.dart` ile aynı)
+- `src/i18n/` i18next + `locales/*.json` (Flutter çevirileri aynen; `{param}` interpolation)
+- `src/lib/firebase.ts` Firebase JS SDK (Auth + AsyncStorage persistence, Firestore, Storage)
+- `src/features/<ozellik>/` ekran ve servisler · yol takma adı `@/` = `src/`
+- Firebase config `.env` içinde (`EXPO_PUBLIC_FIREBASE_*`, git'e girmez; şablon `.env.example`). Kaynak: Flutter `web` config, proje `polilingo-4a22e`.
+
+## Kütüphane karşılıkları
+go_router→expo-router · riverpod→zustand · easy_localization→i18next+react-i18next+expo-localization · shared_preferences/hive→AsyncStorage · lottie→lottie-react-native · flutter_svg→react-native-svg · image_picker→expo-image-picker · google_fonts→@expo-google-fonts/inter
+
+## Firestore / Storage şeması (Flutter ile birebir aynı, Flutter da aynı DB'yi kullanıyor)
+- `users/{uid}`: uid, firstName, lastName, displayName, email, country, university, city, photoURL, createdAt, updatedAt, `progress.{trackId|progressKey}.{completedSteps, checkedDocuments?, updatedAt}`
+- `student_spots`: city, name, category, address, rating, visitedAt (Timestamp), createdAt
+- Storage: `profile_photos/{uid}/profile`
+
+## Rotalar (Flutter router)
+`/splash /language /onboarding /login /register /buddy/:id /guide/:id /city-guide` + sekmeler `/home /ai /buddy /guides /sos`
+
+## Durum
+- [x] Aşama 1: kurulum, tema, i18n, Firebase, auth servisi (ekran yok)
+- [ ] Aşama 2: splash, dil seçimi, onboarding, login, register
+- [ ] Aşama 3: alt sekmeli yapı + Home
+- [ ] Aşama 4: guides + guide detail, buddy + buddy detail, city guide (+ student spots, phrase cards), community, AI, SOS
+
+## Notlar
+- Arapça RTL: `I18nManager.forceRTL` tam etki için uygulama yeniden başlatması ister.
+- Flutter'daki kullanılmayan paketler (dio, hive, shimmer, uuid, timeago) taşınmadı.
