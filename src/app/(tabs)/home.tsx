@@ -25,6 +25,8 @@ const QUICK: QuickItem[] = [
     icon: <Ionicons name="people" size={22} color={AppColors.buddyColor} /> },
   { label: 'nav.guides', color: AppColors.guidesColor, bg: AppColors.guidesColorLight, route: '/guides',
     icon: <Ionicons name="book" size={22} color={AppColors.guidesColor} /> },
+  { label: 'nav.community', color: AppColors.communityColor, bg: AppColors.communityColorLight, route: '/community',
+    icon: <Ionicons name="chatbubbles" size={22} color={AppColors.communityColor} /> },
   { label: 'nav.sos', color: AppColors.sosColor, bg: AppColors.sosColorLight, route: '/sos',
     icon: <Ionicons name="medkit" size={22} color={AppColors.sosColor} /> },
 ];

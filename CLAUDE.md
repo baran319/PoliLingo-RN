@@ -50,7 +50,7 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
   - [x] 4A guides + guide detail (`src/features/guides/`, `AppHeader` bileşeni)
   - [x] 4B buddy + buddy detail (`src/features/buddy/`, veri `src/data/buddies.ts`; Message/Connect/Save butonları Flutter'da da işlevsiz)
   - [x] 4C city guide (`src/features/cityGuide/`, veri `src/data/cities.ts`; student_spots canlı liste + öneri formu; `expo-clipboard`, `@react-native-community/datetimepicker` eklendi). Phrase cards bileşeni (`src/features/phrases/`) hazır ama Flutter'da SOS ekranında kullanılıyor, 4D'de bağlanacak
-  - [ ] 4D SOS, AI (mock sohbet), community (Home 'Hızlı Erişim' kartlarına eklenecek; Flutter'da hiçbir yerden erişilemiyordu)
+  - [x] 4D SOS (`(tabs)/sos.tsx`, ifade kartları burada), AI (`(tabs)/ai.tsx`, sahte sohbet 1.4 sn gecikme + anahtar kelime yanıtı), Community (`src/app/community.tsx`, veri `src/data/community.ts`; Home 'Hızlı Erişim'de kart)
 
 ## Notlar
 - Arapça RTL: `I18nManager.forceRTL` tam etki için uygulama yeniden başlatması ister.
