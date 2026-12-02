@@ -27,7 +27,7 @@ Eski Flutter kodu `flutter-legacy/` altında referans olarak duruyor (silme, de�
 go_router→expo-router · riverpod→zustand · easy_localization→i18next+react-i18next+expo-localization · shared_preferences/hive→AsyncStorage · lottie→lottie-react-native · flutter_svg→react-native-svg · image_picker→expo-image-picker · google_fonts→@expo-google-fonts/inter
 
 ## Firestore / Storage şeması (Flutter ile birebir aynı, Flutter da aynı DB'yi kullanıyor)
-- `users/{uid}`: uid, firstName, lastName, displayName, email, country, university, city, photoURL, createdAt, updatedAt, `progress.{trackId|progressKey}.{completedSteps, checkedDocuments?, updatedAt}`
+- `users/{uid}`: uid, firstName, lastName, displayName, email, country, university, city, photoURL, createdAt, updatedAt, `savedGuides` (rehber id dizisi, arrayUnion/arrayRemove), `progress.{trackId|progressKey}.{completedSteps, checkedDocuments?, updatedAt}`
 - `student_spots`: city, name, category, address, rating, visitedAt (Timestamp), createdAt
 - Storage: `profile_photos/{uid}/profile`
 
@@ -46,7 +46,11 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
   - Yer tutucu rotalar: `/city-guide`, `/guide/[id]` (Aşama 4'te gerçekleri gelecek)
   - Dil değiştirme: login 🌐 (`from=login`) ve profil çekmecesi "Dil · <ad>" satırı (`from=home`) `/language` ekranını açar, seçimden sonra geri döner. Etiket anahtarı `language.title`; dil listesi `src/i18n/languages.ts`
   - Rehber verisi tamamı `src/data/guides.ts` (GUIDES, progressKey, contentKey)
-- [ ] Aşama 4: guides + guide detail, buddy + buddy detail, city guide (+ student spots, phrase cards), community, AI, SOS
+- [ ] Aşama 4 (parça parça, her parça sonunda test+commit):
+  - [x] 4A guides + guide detail (`src/features/guides/`, `AppHeader` bileşeni)
+  - [ ] 4B buddy + buddy detail
+  - [ ] 4C city guide (+ student spots, phrase cards)
+  - [ ] 4D SOS, AI (mock sohbet), community (Home 'Hızlı Erişim' kartlarına eklenecek; Flutter'da hiçbir yerden erişilemiyordu)
 
 ## Notlar
 - Arapça RTL: `I18nManager.forceRTL` tam etki için uygulama yeniden başlatması ister.
