@@ -44,6 +44,7 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
   - `src/app/(tabs)/` (`expo-router/js-tabs` + özel `TabBar`): home gerçek; ai, buddy, guides, sos `ComingSoon` yer tutucu (Aşama 4)
   - Home: selamlama, ipucu, hızlı erişim, canlı ilerleme (`users/{uid}.progress`), duyurular, profil çekmecesi (`src/features/home/`)
   - Yer tutucu rotalar: `/city-guide`, `/guide/[id]` (Aşama 4'te gerçekleri gelecek)
+  - Dil değiştirme: login 🌐 (`from=login`) ve profil çekmecesi "Dil · <ad>" satırı (`from=home`) `/language` ekranını açar, seçimden sonra geri döner. Etiket anahtarı `language.title`; dil listesi `src/i18n/languages.ts`
   - Rehber verisi tamamı `src/data/guides.ts` (GUIDES, progressKey, contentKey)
 - [ ] Aşama 4: guides + guide detail, buddy + buddy detail, city guide (+ student spots, phrase cards), community, AI, SOS
 

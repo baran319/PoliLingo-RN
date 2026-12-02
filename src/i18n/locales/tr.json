@@ -28,6 +28,7 @@
     "skip": "Atla"
   },
   "language": {
+    "title": "Dil",
     "select": "Dilinizi Seçin",
     "subtitle": "En rahat hissettiğiniz dili seçin",
     "continue": "Devam Et"

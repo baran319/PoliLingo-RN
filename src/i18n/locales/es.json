@@ -27,6 +27,7 @@
     "skip": "Omitir"
   },
   "language": {
+    "title": "Idioma",
     "select": "Elige tu idioma",
     "subtitle": "Elige el idioma con el que te sientas más cómodo",
     "continue": "Continuar"

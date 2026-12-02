@@ -28,6 +28,7 @@
     "skip": "Skip"
   },
   "language": {
+    "title": "Language",
     "select": "Select Your Language",
     "subtitle": "Choose the language you're most comfortable with",
     "continue": "Continue"

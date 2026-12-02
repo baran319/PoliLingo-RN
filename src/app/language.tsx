@@ -9,19 +9,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { setLanguage, type AppLanguage } from '@/i18n';
+import { LANGUAGES } from '@/i18n/languages';
 import { AppColors, FontFamily, Gradients } from '@/theme';
 
-const LANGUAGES: { code: AppLanguage; name: string; native: string; flag: string }[] = [
-  { code: 'en', name: 'English', native: 'English', flag: '🇬🇧' },
-  { code: 'tr', name: 'Turkish', native: 'Türkçe', flag: '🇹🇷' },
-  { code: 'ar', name: 'Arabic', native: 'العربية', flag: '🇸🇦' },
-  { code: 'ru', name: 'Russian', native: 'Русский', flag: '🇷🇺' },
-  { code: 'fr', name: 'French', native: 'Français', flag: '🇫🇷' },
-  { code: 'es', name: 'Spanish', native: 'Español', flag: '🇪🇸' },
-];
-
-// from=login ile açılırsa (login'deki 🌐 butonu) dili kaydedip geri döner,
-// aksi halde ilk açılış akışında onboarding'e geçer.
+// from=login (login'deki 🌐) veya from=home (profil çekmecesi) ile açılırsa dili kaydedip
+// geldiği ekrana geri döner; aksi halde ilk açılış akışında onboarding'e geçer.
 export default function LanguageScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -30,9 +22,9 @@ export default function LanguageScreen() {
 
   const onContinue = async () => {
     await setLanguage(selected);
-    if (from === 'login') {
+    if (from === 'login' || from === 'home') {
       if (router.canGoBack()) router.back();
-      else router.replace('/login');
+      else router.replace(from === 'home' ? '/home' : '/login');
     } else {
       router.replace('/onboarding');
     }

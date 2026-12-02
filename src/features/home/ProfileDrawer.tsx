@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Animated, Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { nativeLanguageName } from '@/i18n/languages';
 import { auth } from '@/lib/firebase';
 import { showToast } from '@/store/toastStore';
 import { AppColors, FontFamily, Gradients } from '@/theme';
@@ -24,7 +25,7 @@ type Props = {
 };
 
 export function ProfileDrawer({ visible, onClose, user, profile, displayName, initials }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width: screenW } = useWindowDimensions();
@@ -104,6 +105,13 @@ export function ProfileDrawer({ visible, onClose, user, profile, displayName, in
           <Text style={styles.section}>{t('home.profile').toUpperCase()}</Text>
           <InfoTile icon="school-outline" label={t('home.university')} value={details || t('home.not_set')} />
           <InfoTile icon="earth-outline" label={t('home.country')} value={(profile?.country as string) || t('home.not_set')} />
+
+          <ActionTile
+            icon={<Text style={{ fontSize: 20 }}>🌐</Text>}
+            color={AppColors.primary}
+            title={`${t('language.title')} · ${nativeLanguageName(i18n.language)}`}
+            onPress={() => close(() => router.push({ pathname: '/language', params: { from: 'home' } }))}
+          />
 
           <Text style={[styles.section, { marginTop: 20 }]}>{t('home.profile_shortcuts').toUpperCase()}</Text>
           <ActionTile icon={<MaterialCommunityIcons name="robot-outline" size={22} color={AppColors.aiColor} />} color={AppColors.aiColor} title={t('nav.ai')} onPress={() => go('/ai')} />
