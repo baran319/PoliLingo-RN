@@ -1,5 +1,8 @@
 import { AppColors } from '@/theme';
 
+/** Rehberlerin resmî kaynak bağlantıları en son bu tarihte elle kontrol edildi (gg.aa.yyyy). Kontrol edince güncelle. */
+export const GUIDES_LAST_VERIFIED = '06.12.2026';
+
 export type GuideStep = { title: string; description: string };
 export type GuideResource = { title: string; url: string };
 

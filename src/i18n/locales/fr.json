@@ -221,7 +221,9 @@
     "get_support_desc": "Vous voulez que quelqu'un s'en occupe avec vous ? Notre équipe vous aide pas à pas.",
     "get_help": "Obtenir de l'aide",
     "support_status": "Assistance : {status}",
-    "local_assist": "Demander une aide locale"
+    "local_assist": "Demander une aide locale",
+    "select_buddy": "Veuillez choisir un buddy.",
+    "select_slot": "Veuillez choisir un jour et une heure."
   },
   "checkout": {
     "title": "Confirmer la commande",
@@ -380,5 +382,26 @@
     "yimer": "YİMER – Aide aux étrangers",
     "poison_help": "Centre antipoison",
     "use_112_note": "Pour la police, les pompiers et la gendarmerie, appelez aussi le 112."
+  },
+  "guides": {
+    "verified_badge": "Liens des sources officielles vérifiés · Dernière vérification : {date} · Sources : {count}",
+    "report_outdated": "Cette information est obsolète ? Signalez-le",
+    "report_title": "Signaler une information obsolète",
+    "report_hint": "Qu'est-ce qui semble erroné ou périmé ?",
+    "report_send": "Envoyer le signalement",
+    "report_required": "Veuillez décrire le problème.",
+    "report_sent": "Merci, votre signalement a été envoyé.",
+    "report_error": "Envoi impossible : {error}"
+  },
+  "feedback": {
+    "title": "Envoyer un avis",
+    "rating_label": "Comment évaluez-vous PoliLingo ?",
+    "feature_label": "Quelle fonctionnalité vous a le plus aidé ?",
+    "message_label": "Autre chose ? (facultatif)",
+    "message_hint": "Dites-nous ce qui a fonctionné ou non…",
+    "send": "Envoyer",
+    "rating_required": "Veuillez choisir une note.",
+    "thanks": "Merci pour votre avis !",
+    "error": "Envoi impossible : {error}"
   }
 }

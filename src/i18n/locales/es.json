@@ -221,7 +221,9 @@
     "get_support_desc": "¿Quieres que alguien lo gestione contigo? Nuestro equipo te ayuda paso a paso.",
     "get_help": "Obtener ayuda",
     "support_status": "Apoyo: {status}",
-    "local_assist": "Pedir ayuda local"
+    "local_assist": "Pedir ayuda local",
+    "select_buddy": "Elige un buddy.",
+    "select_slot": "Elige día y hora."
   },
   "checkout": {
     "title": "Confirmar pedido",
@@ -380,5 +382,26 @@
     "yimer": "YİMER – Apoyo a extranjeros",
     "poison_help": "Centro de toxicología",
     "use_112_note": "Para policía, bomberos y gendarmería, llama también al 112."
+  },
+  "guides": {
+    "verified_badge": "Enlaces de fuentes oficiales comprobados · Última comprobación: {date} · Fuentes: {count}",
+    "report_outdated": "¿Esta información está desactualizada? Infórmalo",
+    "report_title": "Informar de información desactualizada",
+    "report_hint": "¿Qué parece incorrecto o desactualizado?",
+    "report_send": "Enviar informe",
+    "report_required": "Describe el problema.",
+    "report_sent": "Gracias, tu informe fue enviado.",
+    "report_error": "No se pudo enviar: {error}"
+  },
+  "feedback": {
+    "title": "Enviar comentarios",
+    "rating_label": "¿Cómo valoras PoliLingo?",
+    "feature_label": "¿Qué función te ayudó más?",
+    "message_label": "¿Algo más? (opcional)",
+    "message_hint": "Cuéntanos qué funcionó y qué no…",
+    "send": "Enviar",
+    "rating_required": "Elige una puntuación.",
+    "thanks": "¡Gracias por tus comentarios!",
+    "error": "No se pudo enviar: {error}"
   }
 }

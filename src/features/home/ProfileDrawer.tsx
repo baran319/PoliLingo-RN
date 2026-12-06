@@ -137,6 +137,12 @@ export function ProfileDrawer({ visible, onClose, user, profile, displayName, in
             title={t('help.title')}
             onPress={() => go('/help')}
           />
+          <ActionTile
+            icon={<Ionicons name="chatbox-ellipses-outline" size={22} color={AppColors.primaryDark} />}
+            color={AppColors.primaryDark}
+            title={t('feedback.title')}
+            onPress={() => go('/feedback')}
+          />
           {profile?.role === 'admin' ? (
             <ActionTile
               icon={<Ionicons name="shield-checkmark-outline" size={22} color={AppColors.primaryDark} />}

@@ -8,7 +8,8 @@ import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, Vi
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppHeader } from '@/components/AppHeader';
-import { contentKey, GUIDES, type GuideResource } from '@/data/guides';
+import { contentKey, GUIDES, GUIDES_LAST_VERIFIED, type GuideResource } from '@/data/guides';
+import { ReportOutdatedSheet } from '@/features/guides/ReportOutdatedSheet';
 import { progressData, readChecks, savedGuideIds } from '@/features/guides/guideProgress';
 import { saveGuideProgress, setGuideSaved } from '@/features/guides/saveGuide';
 import { findGuideSupport, useServices } from '@/features/services/servicesApi';
@@ -31,6 +32,7 @@ export default function GuideDetailScreen() {
   const support = findGuideSupport(services, guide.id);
   const [saving, setSaving] = useState(false);
   const [savingBookmark, setSavingBookmark] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/guides'));
 
@@ -123,6 +125,11 @@ export default function GuideDetailScreen() {
         <View style={styles.body}>
           <Text style={styles.description}>{t(`guide_content.${key}.description`)}</Text>
 
+          <View style={styles.verified}>
+            <Ionicons name="link-outline" size={16} color={AppColors.guidesColor} />
+            <Text style={styles.verifiedText}>{t('guides.verified_badge', { date: GUIDES_LAST_VERIFIED, count: guide.sources.length })}</Text>
+          </View>
+
           <View style={styles.notice}>
             <Ionicons name="information-circle-outline" size={24} color={AppColors.warning} />
             <Text style={styles.noticeText}>{t('guides.verify_notice')}</Text>
@@ -205,7 +212,7 @@ export default function GuideDetailScreen() {
           <View style={{ marginTop: 24 }}>
             <SectionHeader icon="shield-checkmark-outline" title={t('guides.sources')} color={guide.color} />
           </View>
-          <Text style={styles.updated}>{t('guides.updated_notice', { date: '22 Oct 2026' })}</Text>
+          <Text style={styles.updated}>{t('guides.updated_notice', { date: GUIDES_LAST_VERIFIED })}</Text>
           {guide.sources.map((r) => (
             <Pressable key={r.url} onPress={() => openResource(r)} style={styles.source}>
               <Ionicons name="open-outline" size={22} color={guide.color} />
@@ -213,6 +220,10 @@ export default function GuideDetailScreen() {
               <Ionicons name="chevron-forward" size={20} color={AppColors.textSecondary} />
             </Pressable>
           ))}
+          <Pressable onPress={() => setReportOpen(true)} style={[styles.reportBtn, { borderColor: guide.color }]}>
+            <Ionicons name="flag-outline" size={20} color={guide.color} />
+            <Text style={[styles.reportBtnText, { color: guide.color }]}>{t('guides.report_outdated')}</Text>
+          </Pressable>
           {support ? (
             <View style={styles.supportCard}>
               <Ionicons name="people-circle-outline" size={30} color={guide.color} />
@@ -229,6 +240,8 @@ export default function GuideDetailScreen() {
           <View style={{ height: 28 }} />
         </View>
       </ScrollView>
+
+      <ReportOutdatedSheet visible={reportOpen} onClose={() => setReportOpen(false)} uid={user.uid} guideId={guide.id} guideTitle={t(`guide_content.${key}.title`)} />
 
       {/* Sabit üst butonlar (Flutter pinned AppBar karşılığı) */}
       <View style={[styles.topBar, { top: insets.top + 8 }]} pointerEvents="box-none">
@@ -265,6 +278,10 @@ function SectionHeader({ icon, title, color }: { icon: keyof typeof Ionicons.gly
 }
 
 const styles = StyleSheet.create({
+  verified: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 12 },
+  verifiedText: { flex: 1, fontFamily: FontFamily.medium, fontSize: 12, color: AppColors.guidesColor },
+  reportBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 16, minHeight: 50, paddingHorizontal: 16, borderRadius: 14, borderWidth: 1.5, backgroundColor: AppColors.surface },
+  reportBtnText: { flexShrink: 1, textAlign: 'center', fontFamily: FontFamily.semiBold, fontSize: 14 },
   supportCard: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', marginTop: 20, padding: 16, borderRadius: 16, backgroundColor: AppColors.surface, borderWidth: 1, borderColor: AppColors.border },
   supportDesc: { fontFamily: FontFamily.regular, fontSize: 13, lineHeight: 19, color: AppColors.textSecondary },
   supportBtn: { alignSelf: 'flex-start', marginTop: 10, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12 },

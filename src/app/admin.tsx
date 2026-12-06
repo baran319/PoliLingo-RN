@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppHeader } from '@/components/AppHeader';
+import { FeedbackTab } from '@/features/admin/FeedbackTab';
 import { MessagesTab } from '@/features/admin/MessagesTab';
 import { OrdersTab } from '@/features/admin/OrdersTab';
 import { ServicesTab } from '@/features/admin/ServicesTab';
@@ -17,6 +18,7 @@ const TABS = [
   { key: 'orders', label: 'Siparişler' },
   { key: 'support', label: 'Destek' },
   { key: 'messages', label: 'Mesajlar' },
+  { key: 'feedback', label: 'Geri bildirim' },
   { key: 'summary', label: 'Özet' },
 ] as const;
 type Tab = (typeof TABS)[number]['key'];
@@ -50,7 +52,7 @@ export default function AdminScreen() {
           );
         })}
       </View>
-      <View style={{ flex: 1 }}>{tab === 'services' ? <ServicesTab /> : tab === 'orders' ? <OrdersTab /> : tab === 'support' ? <SupportTab /> : tab === 'messages' ? <MessagesTab /> : <SummaryTab />}</View>
+      <View style={{ flex: 1 }}>{tab === 'services' ? <ServicesTab /> : tab === 'orders' ? <OrdersTab /> : tab === 'support' ? <SupportTab /> : tab === 'messages' ? <MessagesTab /> : tab === 'feedback' ? <FeedbackTab /> : <SummaryTab />}</View>
     </View>
   );
 }

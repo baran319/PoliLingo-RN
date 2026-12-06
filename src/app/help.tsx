@@ -6,6 +6,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text
 
 import { AppHeader } from '@/components/AppHeader';
 import { Button } from '@/components/Button';
+import { errorBorder, FormError } from '@/components/FormError';
 import { dateTimeLabel, money } from '@/features/services/format';
 import { useMyOrders } from '@/features/services/ordersApi';
 import { orderNo } from '@/features/services/OrderCard';
@@ -31,12 +32,15 @@ export default function HelpScreen() {
   const [orderId, setOrderId] = useState<string | null>(typeof presetOrder === 'string' ? presetOrder : null);
   const [reason, setReason] = useState('');
   const [refunding, setRefunding] = useState(false);
+  const [messageError, setMessageError] = useState<string | null>(null);
+  const [orderError, setOrderError] = useState<string | null>(null);
+  const [reasonError, setReasonError] = useState<string | null>(null);
 
   const eligible = (orders ?? []).filter((o) => (o.status === 'paid' || o.status === 'completed') && o.price > 0);
 
   const send = async () => {
     if (!user) return;
-    if (!message.trim()) return showToast(t('help.message_required'));
+    if (!message.trim()) return setMessageError(t('help.message_required'));
     setSending(true);
     try {
       await sendHelpMessage(user, message);
@@ -51,8 +55,11 @@ export default function HelpScreen() {
 
   const refund = async () => {
     if (!user) return;
-    if (!orderId) return showToast(t('help.refund_select'));
-    if (!reason.trim()) return showToast(t('help.message_required'));
+    const noOrder = !orderId;
+    const noReason = !reason.trim();
+    setOrderError(noOrder ? t('help.refund_select') : null);
+    setReasonError(noReason ? t('help.message_required') : null);
+    if (noOrder || noReason) return;
     setRefunding(true);
     try {
       await requestRefund(user, orderId, reason);
@@ -95,7 +102,12 @@ export default function HelpScreen() {
             {eligible.map((o) => {
               const on = o.id === orderId;
               return (
-                <Pressable key={o.id} onPress={() => setOrderId(o.id)} style={[styles.order, on && styles.orderOn]}>
+                <Pressable
+                  key={o.id}
+                  onPress={() => {
+                    setOrderId(o.id);
+                    setOrderError(null);
+                  }} style={[styles.order, on && styles.orderOn]}>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.orderName}>{localized(o.serviceName, i18n.language)}</Text>
                     <Text style={styles.orderMeta}>{orderNo(o)} · {o.createdAt ? dateTimeLabel(o.createdAt) : '…'} · {money(o.price)}</Text>
@@ -104,14 +116,41 @@ export default function HelpScreen() {
                 </Pressable>
               );
             })}
-            <TextInput value={reason} onChangeText={setReason} placeholder={t('help.refund_reason_hint')} placeholderTextColor={AppColors.textHint} multiline maxLength={1000} textAlignVertical="top" style={styles.input} />
+            <FormError text={orderError} />
+            <TextInput
+              value={reason}
+              onChangeText={(v) => {
+                setReason(v);
+                setReasonError(null);
+              }}
+              placeholder={t('help.refund_reason_hint')}
+              placeholderTextColor={AppColors.textHint}
+              multiline
+              maxLength={1000}
+              textAlignVertical="top"
+              style={[styles.input, !!reasonError && errorBorder]}
+            />
+            <FormError text={reasonError} />
             <Button title={t('help.refund_send')} onPress={refund} loading={refunding} />
           </View>
         )}
 
         <Text style={styles.section}>{t('help.contact_title')}</Text>
         <View style={styles.box}>
-          <TextInput value={message} onChangeText={setMessage} placeholder={t('help.message_hint')} placeholderTextColor={AppColors.textHint} multiline maxLength={1000} textAlignVertical="top" style={styles.input} />
+          <TextInput
+            value={message}
+            onChangeText={(v) => {
+              setMessage(v);
+              setMessageError(null);
+            }}
+            placeholder={t('help.message_hint')}
+            placeholderTextColor={AppColors.textHint}
+            multiline
+            maxLength={1000}
+            textAlignVertical="top"
+            style={[styles.input, !!messageError && errorBorder]}
+          />
+          <FormError text={messageError} />
           <Button title={t('help.send')} onPress={send} loading={sending} />
         </View>
 

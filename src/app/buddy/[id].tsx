@@ -12,7 +12,7 @@ import { ModeChips, SlotPicker, type BookingMode } from '@/features/buddy/SlotPi
 import { CATEGORY_STYLE, priceLabel } from '@/features/services/ServiceCard';
 import { localized, useServices } from '@/features/services/servicesApi';
 import { Button } from '@/components/Button';
-import { showToast } from '@/store/toastStore';
+import { FormError } from '@/components/FormError';
 import { AppColors, FontFamily } from '@/theme';
 
 export default function BuddyDetailScreen() {
@@ -95,12 +95,13 @@ function BookSection({ buddyId }: { buddyId: string }) {
   const [pick, setPick] = useState<string | null>(null);
   const [mode, setMode] = useState<BookingMode>('online');
   const [when, setWhen] = useState<Date | null>(null);
+  const [slotError, setSlotError] = useState<string | null>(null);
   const selected = options.find((o) => o.id === pick) ?? options[0];
   if (!selected) return null;
 
   const effMode: BookingMode = selected.id === 'buddy-physical' ? 'in_person' : selected.id === 'buddy-volunteer' ? mode : 'online';
   const next = () => {
-    if (!when) return showToast(t('services.select_appointment'));
+    if (!when) return setSlotError(t('services.select_appointment'));
     router.push({ pathname: '/checkout/[id]', params: { id: selected.id, buddyId, startAt: when.toISOString(), mode: effMode } });
   };
 
@@ -129,7 +130,15 @@ function BookSection({ buddyId }: { buddyId: string }) {
         </>
       ) : null}
       <Text style={styles.subLabel}>{t('buddy.choose_slot')}</Text>
-      <SlotPicker buddyId={buddyId} value={when} onChange={setWhen} />
+      <SlotPicker
+        buddyId={buddyId}
+        value={when}
+        onChange={(d) => {
+          setWhen(d);
+          setSlotError(null);
+        }}
+      />
+      <FormError text={slotError} />
       <View style={{ marginTop: 8, marginBottom: 20 }}>
         <Button title={t('services.continue')} onPress={next} />
       </View>

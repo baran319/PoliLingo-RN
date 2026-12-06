@@ -11,7 +11,7 @@ import { BUDDIES } from '@/data/buddies';
 import { ModeChips, SlotPicker, type BookingMode } from '@/features/buddy/SlotPicker';
 import { CATEGORY_STYLE, priceLabel } from '@/features/services/ServiceCard';
 import { localized, useService } from '@/features/services/servicesApi';
-import { showToast } from '@/store/toastStore';
+import { FormError } from '@/components/FormError';
 import { AppColors, FontFamily } from '@/theme';
 
 export default function ServiceDetailScreen() {
@@ -22,6 +22,8 @@ export default function ServiceDetailScreen() {
   const { data: service, loading, error } = useService(id);
   const [buddyId, setBuddyId] = useState<string | null>(typeof presetBuddy === 'string' ? presetBuddy : null);
   const [when, setWhen] = useState<Date | null>(null);
+  const [buddyError, setBuddyError] = useState<string | null>(null);
+  const [slotError, setSlotError] = useState<string | null>(null);
   const [chosenMode, setChosenMode] = useState<BookingMode>('online');
 
   if (loading) {
@@ -48,8 +50,9 @@ export default function ServiceDetailScreen() {
 
   const next = () => {
     if (needsAppointment) {
-      if (!buddyId || !when) return showToast(t('services.select_appointment'));
-      if (when!.getTime() <= Date.now()) return showToast(t('services.past_time'));
+      setBuddyError(buddyId ? null : t('services.select_buddy'));
+      setSlotError(!when ? t('services.select_slot') : when.getTime() <= Date.now() ? t('services.past_time') : null);
+      if (!buddyId || !when || when.getTime() <= Date.now()) return;
     }
     router.push({
       pathname: '/checkout/[id]',
@@ -91,7 +94,12 @@ export default function ServiceDetailScreen() {
               {BUDDIES.map((b) => {
                 const on = b.id === buddyId;
                 return (
-                  <Pressable key={b.id} onPress={() => { setBuddyId(b.id); setWhen(null); }} style={[styles.buddy, on && styles.buddyOn]}>
+                  <Pressable key={b.id} onPress={() => {
+                    setBuddyId(b.id);
+                    setWhen(null);
+                    setBuddyError(null);
+                    setSlotError(null);
+                  }} style={[styles.buddy, on && styles.buddyOn]}>
                     <View style={[styles.avatar, { backgroundColor: b.avatarColor }]}>
                       <Text style={styles.avatarText}>{b.initials}</Text>
                     </View>
@@ -104,8 +112,17 @@ export default function ServiceDetailScreen() {
                 );
               })}
             </View>
+            <FormError text={buddyError} />
             <Text style={styles.label}>{t('services.choose_datetime')}</Text>
-            <SlotPicker buddyId={buddyId} value={when} onChange={setWhen} />
+            <SlotPicker
+              buddyId={buddyId}
+              value={when}
+              onChange={(d) => {
+                setWhen(d);
+                setSlotError(null);
+              }}
+            />
+            <FormError text={slotError} />
           </>
         ) : null}
 

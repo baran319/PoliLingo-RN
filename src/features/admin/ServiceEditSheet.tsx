@@ -3,6 +3,7 @@ import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, Tex
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
+import { errorBorder, FormError } from '@/components/FormError';
 import { updateService } from '@/features/services/ordersApi';
 import type { Service } from '@/features/services/types';
 import { showToast } from '@/store/toastStore';
@@ -24,28 +25,31 @@ function Body({ service, onClose }: { service: Service; onClose: () => void }) {
   const [price, setPrice] = useState(String(service.price));
   const [duration, setDuration] = useState(service.durationMinutes ? String(service.durationMinutes) : '');
   const [saving, setSaving] = useState(false);
+  const [priceError, setPriceError] = useState<string | null>(null);
+  const [durationError, setDurationError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   const save = async () => {
     const p = Number(price.trim().replace(',', '.'));
-    if (!price.trim() || !Number.isFinite(p) || p < 0) {
-      showToast('Fiyat 0 veya daha büyük bir sayı olmalı.');
-      return;
-    }
+    const badPrice = !price.trim() || !Number.isFinite(p) || p < 0;
     let d: number | null = null;
+    let badDuration = false;
     if (duration.trim()) {
       d = Number(duration.trim());
-      if (!Number.isInteger(d) || d <= 0) {
-        showToast('Süre pozitif bir tam sayı (dakika) olmalı ya da boş bırakılmalı.');
-        return;
-      }
+      badDuration = !Number.isInteger(d) || d <= 0;
     }
+    setPriceError(badPrice ? 'Fiyat 0 veya daha büyük bir sayı olmalı.' : null);
+    setDurationError(badDuration ? 'Süre pozitif bir tam sayı (dakika) olmalı ya da boş bırakılmalı.' : null);
+    setSaveError(null);
+    if (badPrice || badDuration) return;
     setSaving(true);
     try {
       await updateService(service.id, { price: p, durationMinutes: d });
       showToast('Hizmet güncellendi.');
       onClose();
     } catch (e) {
-      showToast(`Kaydedilemedi: ${e instanceof Error ? e.message : String(e)}`);
+      // Pencere açıkken toast arkada kalır; sunucu hatası pencerenin içinde gösterilir
+      setSaveError(`Kaydedilemedi: ${e instanceof Error ? e.message : String(e)}`);
     } finally {
       setSaving(false);
     }
@@ -56,9 +60,28 @@ function Body({ service, onClose }: { service: Service; onClose: () => void }) {
       <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]}>
         <Text style={styles.title}>{service.name.tr || service.name.en}</Text>
         <Text style={styles.label}>Fiyat (₺)</Text>
-        <TextInput value={price} onChangeText={setPrice} keyboardType="decimal-pad" style={styles.input} />
+        <TextInput
+          value={price}
+          onChangeText={(v) => {
+            setPrice(v);
+            setPriceError(null);
+          }}
+          keyboardType="decimal-pad"
+          style={[styles.input, !!priceError && errorBorder]}
+        />
+        <FormError text={priceError} />
         <Text style={styles.label}>Süre (dakika, boş olabilir)</Text>
-        <TextInput value={duration} onChangeText={setDuration} keyboardType="number-pad" style={styles.input} />
+        <TextInput
+          value={duration}
+          onChangeText={(v) => {
+            setDuration(v);
+            setDurationError(null);
+          }}
+          keyboardType="number-pad"
+          style={[styles.input, !!durationError && errorBorder]}
+        />
+        <FormError text={durationError} />
+        <FormError text={saveError} />
         <Button title="Kaydet" onPress={save} loading={saving} style={{ marginTop: 18 }} />
       </View>
     </KeyboardAvoidingView>

@@ -328,7 +328,15 @@
     "load_detail_error": "Could not load your guide data: {error}",
     "sign_in_required": "Sign in to view and save this guide.",
     "save_progress_error": "Could not save guide progress: {error}",
-    "completed_saved": "Great job! Your progress is saved."
+    "completed_saved": "Great job! Your progress is saved.",
+    "verified_badge": "Official source links checked · Last check: {date} · Sources: {count}",
+    "report_outdated": "Is this information out of date? Report it",
+    "report_title": "Report outdated information",
+    "report_hint": "What looks wrong or out of date?",
+    "report_send": "Send report",
+    "report_required": "Please describe the problem.",
+    "report_sent": "Thanks, your report was sent.",
+    "report_error": "Could not send: {error}"
   },
   "guide_content": {
     "residence": {
@@ -497,7 +505,9 @@
     "get_support_desc": "Want someone to handle this with you? Our team can help step by step.",
     "get_help": "Get help",
     "support_status": "Support: {status}",
-    "local_assist": "Request local help"
+    "local_assist": "Request local help",
+    "select_buddy": "Please choose a buddy.",
+    "select_slot": "Please choose a day and time."
   },
   "checkout": {
     "title": "Confirm order",
@@ -616,5 +626,16 @@
     "report_title": "Report this message?",
     "report_body": "Our team will review this conversation. Only use this for inappropriate or unsafe messages.",
     "report_done": "Thanks, your report was sent."
+  },
+  "feedback": {
+    "title": "Send feedback",
+    "rating_label": "How would you rate PoliLingo?",
+    "feature_label": "Which feature helped you most?",
+    "message_label": "Anything else? (optional)",
+    "message_hint": "Tell us what worked and what did not…",
+    "send": "Send",
+    "rating_required": "Please choose a star rating.",
+    "thanks": "Thank you for your feedback!",
+    "error": "Could not send: {error}"
   }
 }

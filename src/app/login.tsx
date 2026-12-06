@@ -47,7 +47,7 @@ export default function LoginScreen() {
 
   const onForgot = async () => {
     if (!email.trim() || !email.includes('@')) {
-      showToast(t('auth.email_required'));
+      setErrors({ email: t('auth.email_required') });
       return;
     }
     setLoading(true);

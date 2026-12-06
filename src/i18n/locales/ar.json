@@ -328,7 +328,15 @@
     "load_detail_error": "تعذر تحميل بيانات الدليل: {error}",
     "sign_in_required": "سجّل الدخول لعرض هذا الدليل وحفظه.",
     "save_progress_error": "تعذر حفظ تقدم الدليل: {error}",
-    "completed_saved": "أحسنت! تم حفظ تقدمك."
+    "completed_saved": "أحسنت! تم حفظ تقدمك.",
+    "verified_badge": "تم التحقق من روابط المصادر الرسمية · آخر فحص: {date} · المصادر: {count}",
+    "report_outdated": "هل هذه المعلومات قديمة؟ أبلغ عنها",
+    "report_title": "الإبلاغ عن معلومات قديمة",
+    "report_hint": "ما الذي يبدو خاطئًا أو قديمًا؟",
+    "report_send": "إرسال البلاغ",
+    "report_required": "يرجى وصف المشكلة.",
+    "report_sent": "شكرًا، تم إرسال بلاغك.",
+    "report_error": "تعذّر الإرسال: {error}"
   },
   "guide_content": {
     "residence": {
@@ -497,7 +505,9 @@
     "get_support_desc": "هل تريد من يتولى هذا الأمر معك؟ يستطيع فريقنا مساعدتك خطوة بخطوة.",
     "get_help": "احصل على مساعدة",
     "support_status": "الدعم: {status}",
-    "local_assist": "اطلب مساعدة محلية"
+    "local_assist": "اطلب مساعدة محلية",
+    "select_buddy": "يرجى اختيار رفيق.",
+    "select_slot": "يرجى اختيار اليوم والوقت."
   },
   "checkout": {
     "title": "تأكيد الطلب",
@@ -616,5 +626,16 @@
     "report_title": "الإبلاغ عن هذه الرسالة؟",
     "report_body": "سيراجع فريقنا هذه المحادثة. استخدم هذا الخيار فقط للرسائل غير اللائقة أو غير الآمنة.",
     "report_done": "شكرًا، تم إرسال بلاغك."
+  },
+  "feedback": {
+    "title": "إرسال ملاحظات",
+    "rating_label": "كيف تقيّم PoliLingo؟",
+    "feature_label": "ما الميزة التي ساعدتك أكثر؟",
+    "message_label": "هل لديك شيء آخر؟ (اختياري)",
+    "message_hint": "أخبرنا بما نجح وما لم ينجح…",
+    "send": "إرسال",
+    "rating_required": "يرجى اختيار تقييم بالنجوم.",
+    "thanks": "شكرًا على ملاحظاتك!",
+    "error": "تعذّر الإرسال: {error}"
   }
 }

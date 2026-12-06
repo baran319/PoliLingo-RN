@@ -215,5 +215,43 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Geri bildirim ve "bilgi güncel değil" bildirimleri.
+    // Kullanıcı yalnızca oluşturur; okuyamaz, güncelleyemez, silemez. Admin okur.
+    // Yalnızca uid saklanır (e-posta yok). message her kayıtta zorunludur (genel geri bildirimde boş olabilir).
+    // DEMO NOTU: oran sınırı yok; giriş yapmış kullanıcı art arda kayıt gönderebilir. Gerçek ürün için sunucu tarafı sınırlama gerekir.
+    match /feedback/{feedbackId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'type', 'guideId', 'rating', 'feature', 'message', 'lang', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'type', 'message', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.type in ['outdated_info', 'general']
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 1000
+        && (!('lang' in request.resource.data)
+            || (request.resource.data.lang is string && request.resource.data.lang.size() <= 8))
+        && (
+          // Rehberde güncel olmayan bilgi bildirimi
+          (request.resource.data.type == 'outdated_info'
+            && request.resource.data.message.size() > 0
+            && request.resource.data.guideId is string
+            && request.resource.data.guideId.size() <= 20
+            && !('rating' in request.resource.data)
+            && !('feature' in request.resource.data))
+          ||
+          // Genel uygulama geri bildirimi
+          (request.resource.data.type == 'general'
+            && request.resource.data.rating is int
+            && request.resource.data.rating >= 1
+            && request.resource.data.rating <= 5
+            && !('guideId' in request.resource.data)
+            && (!('feature' in request.resource.data)
+                || request.resource.data.feature in
+                   ['guides', 'ai', 'buddy', 'sos', 'city', 'community', 'services']))
+        );
+
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
   }
 }

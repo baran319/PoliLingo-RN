@@ -328,7 +328,15 @@
     "load_detail_error": "Rehber bilgileriniz yüklenemedi: {error}",
     "sign_in_required": "Bu rehberi görmek ve kaydetmek için giriş yapın.",
     "save_progress_error": "Rehber ilerlemesi kaydedilemedi: {error}",
-    "completed_saved": "Harika! İlerlemeniz kaydedildi."
+    "completed_saved": "Harika! İlerlemeniz kaydedildi.",
+    "verified_badge": "Resmî kaynak bağlantıları kontrol edildi · Son kontrol: {date} · Kaynak: {count}",
+    "report_outdated": "Bu bilgi güncel değil mi? Bildir",
+    "report_title": "Güncel olmayan bilgiyi bildir",
+    "report_hint": "Neyin yanlış ya da güncel olmadığını düşünüyorsun?",
+    "report_send": "Bildirimi gönder",
+    "report_required": "Lütfen sorunu açıkla.",
+    "report_sent": "Teşekkürler, bildirimin gönderildi.",
+    "report_error": "Gönderilemedi: {error}"
   },
   "guide_content": {
     "residence": {
@@ -497,7 +505,9 @@
     "get_support_desc": "Bu işi birinin seninle yürütmesini ister misin? Ekibimiz adım adım yardımcı olur.",
     "get_help": "Yardım al",
     "support_status": "Destek: {status}",
-    "local_assist": "Yerel destek iste"
+    "local_assist": "Yerel destek iste",
+    "select_buddy": "Lütfen bir buddy seç.",
+    "select_slot": "Lütfen gün ve saat seç."
   },
   "checkout": {
     "title": "Siparişi onayla",
@@ -616,5 +626,16 @@
     "report_title": "Bu mesaj bildirilsin mi?",
     "report_body": "Ekibimiz bu konuşmayı inceleyecek. Yalnızca uygunsuz veya güvensiz mesajlar için kullan.",
     "report_done": "Teşekkürler, bildirimin gönderildi."
+  },
+  "feedback": {
+    "title": "Geri bildirim gönder",
+    "rating_label": "PoliLingo’yu nasıl değerlendirirsin?",
+    "feature_label": "En çok hangi özellik işine yaradı?",
+    "message_label": "Eklemek istediğin bir şey var mı? (isteğe bağlı)",
+    "message_hint": "Neler işe yaradı, neler yaramadı…",
+    "send": "Gönder",
+    "rating_required": "Lütfen bir yıldız puanı seç.",
+    "thanks": "Geri bildirimin için teşekkürler!",
+    "error": "Gönderilemedi: {error}"
   }
 }
