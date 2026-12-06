@@ -1,8 +1,8 @@
-import { addDoc, collection, doc, onSnapshot, orderBy, query, serverTimestamp, updateDoc, where } from 'firebase/firestore';
+import { collection, doc, onSnapshot, orderBy, query, runTransaction, serverTimestamp, Timestamp, updateDoc, where } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 
 import { db } from '@/lib/firebase';
-import { parseOrder } from './servicesApi';
+import { creditsOf, parseOrder, parseService } from './servicesApi';
 import type { Order, OrderStatus, Service } from './types';
 
 type Live<T> = { data: T | null; loading: boolean; error: string | null };
@@ -47,26 +47,71 @@ export function updateService(serviceId: string, patch: { price?: number; durati
   return updateDoc(doc(db, 'services', serviceId), patch);
 }
 
+export type PurchaseErrorCode = 'not_available' | 'price_changed';
+export class PurchaseError extends Error {
+  constructor(public code: PurchaseErrorCode) {
+    super(code);
+  }
+}
+
+export type PurchaseInput = {
+  user: { uid: string; displayName: string | null; email: string | null };
+  /** Ekranda gösterilen hizmet; fiyat/aktiflik işlem sırasında sunucudaki kayıtla yeniden doğrulanır. */
+  service: Service;
+  appointment?: { buddyId: string; startAt: Date; mode: 'online' | 'in_person' } | null;
+  note?: string;
+};
+
 /**
- * GEÇİCİ (Aşama B'de kaldırılacak): yönetici panelinde test için örnek 'paid' sipariş oluşturur.
- * Kurallara uygun: kendi uid'i, status 'paid', fiyat services kaydıyla aynı.
+ * Satın alma: sipariş doğrudan 'paid' yazılır (kurallar kullanıcının pending→paid yapmasına izin vermez).
+ * Hak içeren hizmetlerde (AI paketi, belge analizi) sipariş ve `users/{uid}.credits` artışı TEK transaction'da yazılır.
+ * Gerçek ödeme yok; kart bilgisi alınmaz (docs/DEMO_PLANI.md §0.1).
  */
-export async function createSampleOrder(user: { uid: string; displayName: string | null; email: string | null }, service: Service): Promise<void> {
-  await addDoc(collection(db, 'orders'), {
-    uid: user.uid,
-    userName: user.displayName ?? '',
-    userEmail: user.email ?? '',
-    serviceId: service.id,
-    serviceName: service.name,
-    unit: service.unit,
-    price: service.price,
-    currency: service.currency,
-    grants: service.grants,
-    status: 'paid',
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp(),
-    paidAt: serverTimestamp(),
-    appointment: null,
-    note: '',
+export async function purchaseService({ user, service, appointment, note }: PurchaseInput): Promise<string> {
+  const serviceRef = doc(db, 'services', service.id);
+  const userRef = doc(db, 'users', user.uid);
+  const orderRef = doc(collection(db, 'orders'));
+
+  await runTransaction(db, async (tx) => {
+    const sSnap = await tx.get(serviceRef);
+    if (!sSnap.exists() || sSnap.data().active === false) throw new PurchaseError('not_available');
+    const fresh = parseService(sSnap.id, sSnap.data());
+    if (fresh.price !== service.price) throw new PurchaseError('price_changed');
+
+    const hasGrants = (fresh.grants.aiQuestions ?? 0) > 0 || (fresh.grants.documentAnalysis ?? 0) > 0;
+    const cur = hasGrants ? creditsOf((await tx.get(userRef)).data()) : null;
+
+    tx.set(orderRef, {
+      uid: user.uid,
+      userName: user.displayName ?? '',
+      userEmail: user.email ?? '',
+      serviceId: fresh.id,
+      serviceName: fresh.name,
+      unit: fresh.unit,
+      price: fresh.price,
+      currency: fresh.currency,
+      grants: fresh.grants,
+      status: 'paid',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+      paidAt: serverTimestamp(),
+      appointment: appointment ? { buddyId: appointment.buddyId, startAt: Timestamp.fromDate(appointment.startAt), mode: appointment.mode } : null,
+      note: (note ?? '').trim().slice(0, 300),
+    });
+
+    if (cur) {
+      tx.set(
+        userRef,
+        {
+          credits: {
+            aiQuestions: cur.aiQuestions + (fresh.grants.aiQuestions ?? 0),
+            documentAnalysis: cur.documentAnalysis + (fresh.grants.documentAnalysis ?? 0),
+          },
+        },
+        { merge: true },
+      );
+    }
   });
+
+  return orderRef.id;
 }

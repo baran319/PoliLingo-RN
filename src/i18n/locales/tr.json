@@ -460,5 +460,33 @@
     "past_time": "Lütfen ileri bir zaman seç.",
     "continue": "Devam et",
     "not_available": "Bu hizmet şu anda sunulmuyor."
+  },
+  "checkout": {
+    "title": "Siparişi onayla",
+    "summary": "Sipariş özeti",
+    "service": "Hizmet",
+    "appointment": "Randevu",
+    "buddy": "Buddy",
+    "total": "Toplam",
+    "note_label": "Not (isteğe bağlı)",
+    "note_hint": "Ekibimizin bilmesi gereken bir şey var mı?",
+    "pay": "Öde / Onayla",
+    "send_request": "Talebi gönder",
+    "processing": "İşleniyor…",
+    "sign_in_required": "Devam etmek için giriş yap.",
+    "price_changed": "Bu hizmetin fiyatı değişti. Lütfen kontrol edip tekrar dene.",
+    "unavailable": "Bu hizmet artık sunulmuyor.",
+    "failed": "Sipariş tamamlanamadı: {error}",
+    "success_title": "Sipariş onaylandı",
+    "success_title_free": "Talep gönderildi",
+    "receipt": "Sipariş no: {no}",
+    "paid_total": "Ödenen: {amount}",
+    "success_ai": "Hesabına {count} ek AI sorusu hakkı eklendi.",
+    "success_doc": "Hesabına {count} belge analizi hakkı eklendi.",
+    "success_request": "Talebin alındı. Ekibimiz kısa süre içinde seninle iletişime geçecek.",
+    "success_appointment": "{buddy} ile {date} tarihli randevu talebin alındı.",
+    "open_ai": "AI Asistan'ı aç",
+    "more_services": "Hizmetlere dön",
+    "go_home": "Ana sayfaya git"
   }
 }

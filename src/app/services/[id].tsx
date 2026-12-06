@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -17,6 +17,7 @@ import { AppColors, FontFamily } from '@/theme';
 export default function ServiceDetailScreen() {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const { id, buddyId: presetBuddy } = useLocalSearchParams<{ id: string; buddyId?: string }>();
   const { data: service, loading, error } = useService(id);
   const [buddyId, setBuddyId] = useState<string | null>(typeof presetBuddy === 'string' ? presetBuddy : null);
@@ -48,8 +49,10 @@ export default function ServiceDetailScreen() {
       if (!buddyId || !when) return showToast(t('services.select_appointment'));
       if (when.getTime() <= Date.now()) return showToast(t('services.past_time'));
     }
-    // Ödeme onay ekranı Aşama B2'de eklenecek.
-    showToast('Ödeme adımı bir sonraki parçada (B2) eklenecek.');
+    router.push({
+      pathname: '/checkout/[id]',
+      params: needsAppointment ? { id: service.id, buddyId: buddyId!, startAt: when!.toISOString() } : { id: service.id },
+    });
   };
 
   return (

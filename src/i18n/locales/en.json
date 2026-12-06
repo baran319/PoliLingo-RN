@@ -460,5 +460,33 @@
     "past_time": "Please choose a time in the future.",
     "continue": "Continue",
     "not_available": "This service is not available right now."
+  },
+  "checkout": {
+    "title": "Confirm order",
+    "summary": "Order summary",
+    "service": "Service",
+    "appointment": "Appointment",
+    "buddy": "Buddy",
+    "total": "Total",
+    "note_label": "Note (optional)",
+    "note_hint": "Anything our team should know?",
+    "pay": "Pay / Confirm",
+    "send_request": "Send request",
+    "processing": "Processing…",
+    "sign_in_required": "Sign in to continue.",
+    "price_changed": "The price of this service has changed. Please review it and try again.",
+    "unavailable": "This service is no longer available.",
+    "failed": "The order could not be completed: {error}",
+    "success_title": "Order confirmed",
+    "success_title_free": "Request sent",
+    "receipt": "Order no. {no}",
+    "paid_total": "Paid: {amount}",
+    "success_ai": "{count} extra AI questions were added to your account.",
+    "success_doc": "{count} document analysis credit was added to your account.",
+    "success_request": "Your request was received. Our team will contact you soon.",
+    "success_appointment": "Your appointment request with {buddy} for {date} was received.",
+    "open_ai": "Open AI Assistant",
+    "more_services": "Back to services",
+    "go_home": "Go to Home"
   }
 }

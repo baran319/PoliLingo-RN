@@ -1,23 +1,17 @@
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Button } from '@/components/Button';
-import { createSampleOrder, updateOrderStatus, useAllOrders } from '@/features/services/ordersApi';
-import { useServices } from '@/features/services/servicesApi';
+import { updateOrderStatus, useAllOrders } from '@/features/services/ordersApi';
 import type { Order, OrderStatus } from '@/features/services/types';
-import { useAuthStore } from '@/store/authStore';
 import { showToast } from '@/store/toastStore';
 import { AppColors, FontFamily } from '@/theme';
 import { dateTime, money, STATUS_COLOR, STATUS_LABEL, STATUS_ORDER, TRANSITIONS } from './labels';
 import { OptionSheet } from './OptionSheet';
 
 export function OrdersTab() {
-  const user = useAuthStore((s) => s.user);
   const { data, loading, error } = useAllOrders();
-  const { data: services } = useServices(true);
   const [filter, setFilter] = useState<OrderStatus | 'all'>('all');
   const [selected, setSelected] = useState<Order | null>(null);
-  const [sampleOpen, setSampleOpen] = useState(false);
 
   const changeStatus = async (status: string) => {
     const order = selected;
@@ -28,18 +22,6 @@ export function OrdersTab() {
       showToast(`Durum: ${STATUS_LABEL[status as OrderStatus]}`);
     } catch (e) {
       showToast(`Güncellenemedi: ${e instanceof Error ? e.message : String(e)}`);
-    }
-  };
-
-  const makeSample = async (serviceId: string) => {
-    setSampleOpen(false);
-    const service = services?.find((s) => s.id === serviceId);
-    if (!service || !user) return;
-    try {
-      await createSampleOrder(user, service);
-      showToast('Örnek sipariş oluşturuldu.');
-    } catch (e) {
-      showToast(`Oluşturulamadı: ${e instanceof Error ? e.message : String(e)}`);
     }
   };
 
@@ -80,8 +62,6 @@ export function OrdersTab() {
             </View>
           </Pressable>
         ))}
-        {/* GEÇİCİ: Aşama B'de (gerçek satın alma akışı gelince) kaldırılacak */}
-        <Button title="Örnek sipariş oluştur" variant="outline" onPress={() => setSampleOpen(true)} style={{ marginTop: 8 }} />
       </ScrollView>
 
       <OptionSheet
@@ -92,15 +72,6 @@ export function OrdersTab() {
         options={selected ? TRANSITIONS[selected.status].map((s) => ({ key: s, label: STATUS_LABEL[s], color: STATUS_COLOR[s] })) : []}
         onSelect={changeStatus}
         onClose={() => setSelected(null)}
-      />
-      <OptionSheet
-        visible={sampleOpen}
-        title="Örnek sipariş"
-        subtitle="Hangi hizmetten ödenmiş bir sipariş oluşturulsun?"
-        emptyText="Önce Hizmetler sekmesinden kataloğu yükle."
-        options={(services ?? []).map((s) => ({ key: s.id, label: s.name.tr || s.name.en, sub: money(s.price) }))}
-        onSelect={makeSample}
-        onClose={() => setSampleOpen(false)}
       />
     </View>
   );

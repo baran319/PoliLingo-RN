@@ -217,5 +217,33 @@
     "past_time": "Elige una hora futura.",
     "continue": "Continuar",
     "not_available": "Este servicio no está disponible por ahora."
+  },
+  "checkout": {
+    "title": "Confirmar pedido",
+    "summary": "Resumen del pedido",
+    "service": "Servicio",
+    "appointment": "Cita",
+    "buddy": "Buddy",
+    "total": "Total",
+    "note_label": "Nota (opcional)",
+    "note_hint": "¿Algo que nuestro equipo deba saber?",
+    "pay": "Pagar / Confirmar",
+    "send_request": "Enviar solicitud",
+    "processing": "Procesando…",
+    "sign_in_required": "Inicia sesión para continuar.",
+    "price_changed": "El precio de este servicio ha cambiado. Revísalo e inténtalo de nuevo.",
+    "unavailable": "Este servicio ya no está disponible.",
+    "failed": "No se pudo completar el pedido: {error}",
+    "success_title": "Pedido confirmado",
+    "success_title_free": "Solicitud enviada",
+    "receipt": "Pedido n.º {no}",
+    "paid_total": "Pagado: {amount}",
+    "success_ai": "Se añadieron {count} preguntas adicionales de IA a tu cuenta.",
+    "success_doc": "Se añadió {count} crédito de análisis de documentos a tu cuenta.",
+    "success_request": "Hemos recibido tu solicitud. Nuestro equipo se pondrá en contacto pronto.",
+    "success_appointment": "Hemos recibido tu solicitud de cita con {buddy} para el {date}.",
+    "open_ai": "Abrir el asistente de IA",
+    "more_services": "Volver a servicios",
+    "go_home": "Ir al inicio"
   }
 }
