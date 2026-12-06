@@ -390,7 +390,17 @@
       "step_1": "Üniversitenizin kayıt talimatlarını inceleyin",
       "step_2": "İstenen belgeleri hazırlayıp teslim edin",
       "step_3": "Kaydınızı doğrulayın ve öğrenci numaranızı alın",
-      "step_4": "Öğrenci kartınızı nasıl alacağınızı öğrenin"
+      "step_4": "Öğrenci kartınızı nasıl alacağınızı öğrenin",
+      "duration": "1–2 gün",
+      "doc_1": "Kabul veya kayıt hakkı belgesi",
+      "doc_2": "Pasaport ve fotokopileri",
+      "doc_3": "Üniversitenin istediği eğitim belgeleri",
+      "doc_4": "İstenirse ikamet izni veya vize belgeleri",
+      "step_1_desc": "Kendi üniversitenin yayımladığı tarihleri ve belge listesini takip et.",
+      "step_2_desc": "Belgeleri belirtilen çevrim içi sistem ya da Öğrenci İşleri aracılığıyla teslim et.",
+      "step_3_desc": "Öğrenci portalına ve öğrenci belgesine nasıl ulaşacağını üniversiteye sor.",
+      "step_4_desc": "Öğrenci kartı başvurusu ve teslimi için üniversitenin talimatlarını kontrol et.",
+      "source_1": "Yükseköğretim Kurulu (YÖK)"
     },
     "health": {
       "title": "SGK Sağlık Kaydı",
@@ -398,7 +408,18 @@
       "step_1": "Uygunluk şartlarını kontrol edin",
       "step_2": "Üniversitenizin sağlık merkezine başvurun",
       "step_3": "Başvurunuzu teslim edin",
-      "step_4": "SGK kaydınızı doğrulayın"
+      "step_4": "SGK kaydınızı doğrulayın",
+      "duration": "1 hafta",
+      "doc_1": "Pasaport",
+      "doc_2": "İkamet izni",
+      "doc_3": "Üniversite kayıt belgesi",
+      "doc_4": "Vergi numarası",
+      "step_1_desc": "Yararlanma koşulları ve başvuru süreleri değişebilir. Durumunu SGK ya da üniversiteyle doğrula.",
+      "step_2_desc": "Sağlık merkezinde ya da Öğrenci İşleri’nde SGK öğrenci kaydı hakkında bilgi al.",
+      "step_3_desc": "SGK kayıt formunu üniversitenin desteğiyle doldur.",
+      "step_4_desc": "Kaydını nasıl doğrulayabileceğini ve hangi sağlık hizmetlerinin kapsandığını sor.",
+      "source_1": "Sosyal Güvenlik Kurumu (SGK)",
+      "source_2": "Göç İdaresi Başkanlığı"
     },
     "transport": {
       "title": "İstanbulkart",

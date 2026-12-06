@@ -390,7 +390,17 @@
       "step_1": "Check the university's enrollment instructions",
       "step_2": "Prepare and submit the requested documents",
       "step_3": "Confirm enrollment and get your student number",
-      "step_4": "Ask about student card collection"
+      "step_4": "Ask about student card collection",
+      "duration": "1–2 days",
+      "doc_1": "Admission or acceptance letter",
+      "doc_2": "Passport and copies",
+      "doc_3": "Education documents requested by your university",
+      "doc_4": "Residence/visa documents if requested",
+      "step_1_desc": "Follow the dates and document list published by your own university.",
+      "step_2_desc": "Submit documents through the stated online system or Student Affairs Office.",
+      "step_3_desc": "Ask the university how to access the student portal and enrollment certificate.",
+      "step_4_desc": "Check your university’s instructions for student ID application and collection.",
+      "source_1": "Council of Higher Education (YÖK)"
     },
     "health": {
       "title": "SGK Health Registration",
@@ -398,7 +408,18 @@
       "step_1": "Check eligibility",
       "step_2": "Visit your university health center",
       "step_3": "Submit an application",
-      "step_4": "Verify your SGK registration"
+      "step_4": "Verify your SGK registration",
+      "duration": "1 week",
+      "doc_1": "Passport",
+      "doc_2": "Residence permit",
+      "doc_3": "University enrollment document",
+      "doc_4": "Tax number",
+      "step_1_desc": "Eligibility and application deadlines can vary. Confirm your situation with SGK or your university.",
+      "step_2_desc": "Ask about SGK student registration at the health center or student affairs.",
+      "step_3_desc": "Fill the SGK registration form with your university's support.",
+      "step_4_desc": "Ask how to verify your registration and which health services are covered.",
+      "source_1": "Social Security Institution (SGK)",
+      "source_2": "Directorate of Migration Management"
     },
     "transport": {
       "title": "Istanbulkart",
