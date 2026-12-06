@@ -6,8 +6,9 @@ export const GUIDES_LAST_VERIFIED = '06.12.2026';
 export type GuideStep = { title: string; description: string };
 export type GuideResource = { title: string; url: string };
 
-// Flutter guides_screen.dart `mockGuides` ile aynı veri. title/description/steps İngilizce yedek metindir;
-// ekranda gösterilen metinler `guide_content.<contentKey>.*` çeviri anahtarlarından gelir.
+// Flutter guides_screen.dart `mockGuides` ile aynı veri. title/description/steps/documents/duration/sources İngilizce yedek metindir;
+// ekranda gösterilen metinler `guide_content.<contentKey>.*` anahtarlarından gelir (title, description, step_N, step_N_desc, doc_N, duration, source_N);
+// anahtarı olmayan rehber/dil bu İngilizce metne düşer. Belge sırası değişmemeli: ilerleme dizin sırasıyla kaydedilir.
 export type Guide = {
   id: string;
   title: string;
@@ -77,6 +78,7 @@ export const GUIDES: Guide[] = [
     sources: [
       { title: 'Banks Association of Türkiye', url: 'https://www.tbb.org.tr/' },
       { title: 'Banking Regulation and Supervision Agency', url: 'https://www.bddk.org.tr/' },
+      { title: 'Revenue Administration (Gelir İdaresi Başkanlığı)', url: 'https://www.gib.gov.tr/' },
     ],
   },
   {

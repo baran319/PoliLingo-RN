@@ -109,7 +109,7 @@ export default function GuideDetailScreen() {
               <Text numberOfLines={2} style={styles.heroTitle}>{t(`guide_content.${key}.title`)}</Text>
               <View style={styles.durationRow}>
                 <Ionicons name="time-outline" size={13} color="rgba(255,255,255,0.7)" />
-                <Text style={styles.duration}>{guide.duration}</Text>
+                <Text style={styles.duration}>{t(`guide_content.${key}.duration`, { defaultValue: guide.duration })}</Text>
               </View>
             </View>
           </View>
@@ -152,7 +152,7 @@ export default function GuideDetailScreen() {
                   size={22}
                   color={checkedDocuments[i] ? guide.color : AppColors.textSecondary}
                 />
-                <Text style={styles.docText}>{d}</Text>
+                <Text style={styles.docText}>{t(`guide_content.${key}.doc_${i + 1}`, { defaultValue: d })}</Text>
               </Pressable>
             ))}
           </View>
@@ -178,7 +178,7 @@ export default function GuideDetailScreen() {
                   <Text style={[styles.stepTitle, done && { color: AppColors.textSecondary, textDecorationLine: 'line-through' }]}>
                     {t(`guide_content.${key}.step_${i + 1}`)}
                   </Text>
-                  <Text style={styles.stepDesc}>{s.description}</Text>
+                  <Text style={styles.stepDesc}>{t(`guide_content.${key}.step_${i + 1}_desc`, { defaultValue: s.description })}</Text>
                 </View>
                 <Pressable
                   disabled={saving}
@@ -213,10 +213,10 @@ export default function GuideDetailScreen() {
             <SectionHeader icon="shield-checkmark-outline" title={t('guides.sources')} color={guide.color} />
           </View>
           <Text style={styles.updated}>{t('guides.updated_notice', { date: GUIDES_LAST_VERIFIED })}</Text>
-          {guide.sources.map((r) => (
+          {guide.sources.map((r, i) => (
             <Pressable key={r.url} onPress={() => openResource(r)} style={styles.source}>
               <Ionicons name="open-outline" size={22} color={guide.color} />
-              <Text style={styles.sourceText}>{r.title}</Text>
+              <Text style={styles.sourceText}>{t(`guide_content.${key}.source_${i + 1}`, { defaultValue: r.title })}</Text>
               <Ionicons name="chevron-forward" size={20} color={AppColors.textSecondary} />
             </Pressable>
           ))}

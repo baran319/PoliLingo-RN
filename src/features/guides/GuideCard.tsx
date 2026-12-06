@@ -29,7 +29,7 @@ export function GuideCard({ guide, completed, isSaved, onSave }: Props) {
           <Text numberOfLines={1} style={styles.desc}>{t(`guide_content.${key}.description`)}</Text>
           <View style={styles.durationRow}>
             <Ionicons name="time-outline" size={12} color={AppColors.textHint} />
-            <Text style={styles.duration}>{guide.duration}</Text>
+            <Text style={styles.duration}>{t(`guide_content.${key}.duration`, { defaultValue: guide.duration })}</Text>
           </View>
         </View>
         <Pressable
