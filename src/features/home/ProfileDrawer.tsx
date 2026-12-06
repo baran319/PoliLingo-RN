@@ -113,6 +113,15 @@ export function ProfileDrawer({ visible, onClose, user, profile, displayName, in
             onPress={() => close(() => router.push({ pathname: '/language', params: { from: 'home' } }))}
           />
 
+          {profile?.role === 'admin' ? (
+            <ActionTile
+              icon={<Ionicons name="shield-checkmark-outline" size={22} color={AppColors.primaryDark} />}
+              color={AppColors.primaryDark}
+              title="Yönetici paneli"
+              onPress={() => go('/admin')}
+            />
+          ) : null}
+
           <Text style={[styles.section, { marginTop: 20 }]}>{t('home.profile_shortcuts').toUpperCase()}</Text>
           <ActionTile icon={<MaterialCommunityIcons name="robot-outline" size={22} color={AppColors.aiColor} />} color={AppColors.aiColor} title={t('nav.ai')} onPress={() => go('/ai')} />
           <ActionTile icon={<Ionicons name="book-outline" size={22} color={AppColors.guidesColor} />} color={AppColors.guidesColor} title={t('nav.guides')} onPress={() => go('/guides')} />

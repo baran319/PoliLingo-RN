@@ -56,7 +56,7 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
 
 - [x] Aşama 5: toparlama (dev-check ve ComingSoon silindi, README.md yazıldı, genel kontrol)
 
-- [ ] Bölüm 0 / Aşama A (altyapı): [x] A1 tipler + seed (6 dil) + servis fonksiyonları + kural taslağı · [ ] A2 yönetici paneli (`/admin`, yalnızca Türkçe)
+- [ ] Bölüm 0 / Aşama A (altyapı): [x] A1 tipler + seed (6 dil) + servis fonksiyonları + kural taslağı · [x] A2 yönetici paneli (`src/app/admin.tsx`, `src/features/admin/`, yalnızca Türkçe; profil çekmecesinde `role==='admin'` ise satır). `ordersApi.ts`: `useAllOrders` (admin), `useMyOrders(uid)` (where uid==, sıralama istemcide). **GEÇİCİ: Siparişler sekmesindeki 'Örnek sipariş oluştur' butonu ve `createSampleOrder` Aşama B'de (gerçek satın alma akışı gelince) kaldırılacak.**
 
 ## Notlar
 - Arapça RTL: `I18nManager.forceRTL` tam etki için uygulama yeniden başlatması ister.
