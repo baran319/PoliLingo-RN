@@ -216,7 +216,12 @@
     "select_appointment": "Elige un buddy, una fecha y una hora para continuar.",
     "past_time": "Elige una hora futura.",
     "continue": "Continuar",
-    "not_available": "Este servicio no está disponible por ahora."
+    "not_available": "Este servicio no está disponible por ahora.",
+    "get_support": "Obtener apoyo personal",
+    "get_support_desc": "¿Quieres que alguien lo gestione contigo? Nuestro equipo te ayuda paso a paso.",
+    "get_help": "Obtener ayuda",
+    "support_status": "Apoyo: {status}",
+    "local_assist": "Pedir ayuda local"
   },
   "checkout": {
     "title": "Confirmar pedido",

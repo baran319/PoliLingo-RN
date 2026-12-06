@@ -459,7 +459,12 @@
     "select_appointment": "Choose a buddy, a date and a time to continue.",
     "past_time": "Please choose a time in the future.",
     "continue": "Continue",
-    "not_available": "This service is not available right now."
+    "not_available": "This service is not available right now.",
+    "get_support": "Get personal support",
+    "get_support_desc": "Want someone to handle this with you? Our team can help step by step.",
+    "get_help": "Get help",
+    "support_status": "Support: {status}",
+    "local_assist": "Request local help"
   },
   "checkout": {
     "title": "Confirm order",

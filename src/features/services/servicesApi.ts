@@ -110,6 +110,11 @@ export function useServices(onlyActive = true): Live<Service[]> {
   return state;
 }
 
+/** Rehbere bağlı (relatedGuideId) aktif destek hizmetini bulur; yoksa null. */
+export function findGuideSupport(services: Service[] | null, guideId: string): Service | null {
+  return services?.find((s) => s.active && s.relatedGuideId === guideId) ?? null;
+}
+
 /** Tek hizmeti canlı dinler (pasif olsa da döner; `active` alanına bak). `data` null ise bulunamadı. */
 export function useService(id: string | undefined): Live<Service> & { notFound: boolean } {
   const [state, setState] = useState<Live<Service> & { notFound: boolean; id?: string }>({ data: null, loading: true, error: null, notFound: false });

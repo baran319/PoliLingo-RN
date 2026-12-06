@@ -459,7 +459,12 @@
     "select_appointment": "Devam etmek için bir buddy, tarih ve saat seç.",
     "past_time": "Lütfen ileri bir zaman seç.",
     "continue": "Devam et",
-    "not_available": "Bu hizmet şu anda sunulmuyor."
+    "not_available": "Bu hizmet şu anda sunulmuyor.",
+    "get_support": "Kişisel destek al",
+    "get_support_desc": "Bu işi birinin seninle yürütmesini ister misin? Ekibimiz adım adım yardımcı olur.",
+    "get_help": "Yardım al",
+    "support_status": "Destek: {status}",
+    "local_assist": "Yerel destek iste"
   },
   "checkout": {
     "title": "Siparişi onayla",

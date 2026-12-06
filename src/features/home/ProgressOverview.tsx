@@ -5,6 +5,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useMyOrders } from '@/features/services/ordersApi';
+import { findGuideSupport, useServices } from '@/features/services/servicesApi';
 import { db } from '@/lib/firebase';
 import { showToast } from '@/store/toastStore';
 import { AppColors, FontFamily, Typography } from '@/theme';
@@ -33,6 +35,8 @@ export function ProgressOverview({ uid, profile, loading, error }: Props) {
   const router = useRouter();
   const [expanded, setExpanded] = useState<string | null>(null);
   const [saving, setSaving] = useState<Set<string>>(new Set());
+  const { data: services } = useServices(true);
+  const { data: orders } = useMyOrders(uid);
 
   const heading = <Text style={styles.heading}>{t('home.progress')}</Text>;
   const message = (text: string) => (
@@ -125,6 +129,23 @@ export function ProgressOverview({ uid, profile, loading, error }: Props) {
                     <Ionicons name="book-outline" size={18} color={AppColors.primary} />
                     <Text style={styles.openText}>{t('guides.open')}</Text>
                   </Pressable>
+                  {(() => {
+                    const support = findGuideSupport(services, track.guideId);
+                    if (!support) return null;
+                    // Liste yeniden eskiye sıralı; iptal/iade edilmemiş en yeni destek siparişi
+                    const order = orders?.find((o) => o.serviceId === support.id && o.status !== 'cancelled' && o.status !== 'refunded');
+                    return order ? (
+                      <Pressable onPress={() => router.push({ pathname: '/purchases/[id]', params: { id: order.id } })} style={styles.openBtn}>
+                        <Ionicons name="people-circle-outline" size={18} color={track.color} />
+                        <Text style={[styles.openText, { color: track.color }]}>{t('services.support_status', { status: t(`purchases.status.${order.status}`) })}</Text>
+                      </Pressable>
+                    ) : (
+                      <Pressable onPress={() => router.push({ pathname: '/services/[id]', params: { id: support.id } })} style={styles.openBtn}>
+                        <Ionicons name="people-circle-outline" size={18} color={track.color} />
+                        <Text style={[styles.openText, { color: track.color }]}>{t('services.get_help')}</Text>
+                      </Pressable>
+                    );
+                  })()}
                 </View>
               ) : null}
               <View style={styles.divider} />

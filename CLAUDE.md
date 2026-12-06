@@ -61,6 +61,8 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
 
 - [ ] Bölüm 0 / Aşama B (satın alma): [x] B1 katalog `/services` + detay `/services/[id]` (`src/features/services/ServiceCard.tsx`, `DateTimeField.tsx`; yeni çeviri anahtarları `services.*` 6 dilde; Home kartı + profil çekmecesi satırı; buddy hizmetlerinde buddy+tarih/saat seçimi, çakışma kontrolü Aşama C'de `bookings` ile) · [x] B2 ödeme onayı `/checkout/[id]` + başarı ekranı; `purchaseService` (ordersApi.ts): sipariş doğrudan `paid`, hak+sipariş tek transaction, fiyat/aktiflik işlemde yeniden doğrulanır; örnek sipariş butonu kaldırıldı; çeviri anahtarları `checkout.*` · [x] B3 `/purchases` (+`/purchases/[id]`), `/payments`, `/help` (SSS, destek mesajı, iade talebi = sipariş `refund_requested` + `support_requests` tek batch, taleplerim); admin 'Destek' sekmesi; profil çekmecesinde 3 satır; çeviri anahtarları `purchases.*`, `payments.*`, `help.*`. Kullanıcı kendi siparişini iptal edemez, yalnızca iade ister
 
+- [ ] Bölüm 0 / Aşama C (giriş noktaları): [x] C1 rehber sonu 'Kişisel destek al' (`findGuideSupport`), Home ilerleme 'Yardım al'/durum, şehir 'Yerel destek iste' · [ ] C2 Buddy rezervasyonu + `bookings` (çakışma) + Bağlantılarım · [ ] C3 AI kota/kamera/dosya/belge analizi · [ ] C4 randevuya bağlı mesajlaşma (`orders/{id}/messages`, Bildir, admin 'Mesajlar')
+
 ## Notlar
 - Arapça RTL: `I18nManager.forceRTL` tam etki için uygulama yeniden başlatması ister.
 - fr.json ve es.json Flutter'da da eksik (217 anahtar en'e düşüyor); çeviri tamamlanmadı.

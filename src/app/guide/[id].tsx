@@ -11,6 +11,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { contentKey, GUIDES, type GuideResource } from '@/data/guides';
 import { progressData, readChecks, savedGuideIds } from '@/features/guides/guideProgress';
 import { saveGuideProgress, setGuideSaved } from '@/features/guides/saveGuide';
+import { findGuideSupport, useServices } from '@/features/services/servicesApi';
 import { useUserDoc } from '@/features/home/useUserDoc';
 import { useAuthStore } from '@/store/authStore';
 import { showToast } from '@/store/toastStore';
@@ -26,6 +27,8 @@ export default function GuideDetailScreen() {
   const key = contentKey(guide.id);
   const user = useAuthStore((s) => s.user);
   const { data: profile, loading, error } = useUserDoc(user?.uid);
+  const { data: services } = useServices(true);
+  const support = findGuideSupport(services, guide.id);
   const [saving, setSaving] = useState(false);
   const [savingBookmark, setSavingBookmark] = useState(false);
 
@@ -210,6 +213,19 @@ export default function GuideDetailScreen() {
               <Ionicons name="chevron-forward" size={20} color={AppColors.textSecondary} />
             </Pressable>
           ))}
+          {support ? (
+            <View style={styles.supportCard}>
+              <Ionicons name="people-circle-outline" size={30} color={guide.color} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.supportDesc}>{t('services.get_support_desc')}</Text>
+                <Pressable
+                  onPress={() => router.push({ pathname: '/services/[id]', params: { id: support.id } })}
+                  style={[styles.supportBtn, { backgroundColor: guide.color }]}>
+                  <Text style={styles.supportBtnText}>{t('services.get_support')}</Text>
+                </Pressable>
+              </View>
+            </View>
+          ) : null}
           <View style={{ height: 28 }} />
         </View>
       </ScrollView>
@@ -249,6 +265,10 @@ function SectionHeader({ icon, title, color }: { icon: keyof typeof Ionicons.gly
 }
 
 const styles = StyleSheet.create({
+  supportCard: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', marginTop: 20, padding: 16, borderRadius: 16, backgroundColor: AppColors.surface, borderWidth: 1, borderColor: AppColors.border },
+  supportDesc: { fontFamily: FontFamily.regular, fontSize: 13, lineHeight: 19, color: AppColors.textSecondary },
+  supportBtn: { alignSelf: 'flex-start', marginTop: 10, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12 },
+  supportBtnText: { fontFamily: FontFamily.semiBold, fontSize: 14, color: '#fff' },
   container: { flex: 1, backgroundColor: AppColors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   msg: { fontFamily: FontFamily.regular, fontSize: 14, color: AppColors.textSecondary, textAlign: 'center' },

@@ -1,9 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { addDoc, collection, onSnapshot, query, serverTimestamp, Timestamp, where } from 'firebase/firestore';
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useServices } from '@/features/services/servicesApi';
 import { db } from '@/lib/firebase';
 import { useAuthStore } from '@/store/authStore';
 import { showToast } from '@/store/toastStore';
@@ -19,6 +21,9 @@ type Props = { city: string; onOpenMap: (query: string) => void };
 export function StudentSpotsSection({ city, onOpenMap }: Props) {
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
+  const router = useRouter();
+  const { data: services } = useServices(true);
+  const localHelp = services?.find((s) => s.category === 'city') ?? null;
   const [state, setState] = useState<State>({ city: '', spots: null, error: false });
   const [sheetOpen, setSheetOpen] = useState(false);
   const [now] = useState(() => Date.now());
@@ -119,10 +124,18 @@ export function StudentSpotsSection({ city, onOpenMap }: Props) {
                     <Text style={[styles.visitText, { color: tone }]}>{t('student_spots.last_visited', { date: dateLabel(s.visitDate) })}</Text>
                   </View>
                 ) : null}
-                <Pressable onPress={() => onOpenMap(`${s.name} ${s.address} ${city} Türkiye`)} style={styles.mapBtn} hitSlop={6}>
-                  <Ionicons name="map-outline" size={18} color={AppColors.primary} />
-                  <Text style={styles.suggestText}>{t('city_guide.open_map')}</Text>
-                </Pressable>
+                <View style={styles.actions}>
+                  {localHelp ? (
+                    <Pressable onPress={() => router.push({ pathname: '/services/[id]', params: { id: localHelp.id } })} style={styles.mapBtn} hitSlop={6}>
+                      <Ionicons name="people-outline" size={18} color={AppColors.primary} />
+                      <Text style={styles.suggestText}>{t('services.local_assist')}</Text>
+                    </Pressable>
+                  ) : null}
+                  <Pressable onPress={() => onOpenMap(`${s.name} ${s.address} ${city} Türkiye`)} style={styles.mapBtn} hitSlop={6}>
+                    <Ionicons name="map-outline" size={18} color={AppColors.primary} />
+                    <Text style={styles.suggestText}>{t('city_guide.open_map')}</Text>
+                  </Pressable>
+                </View>
               </View>
             );
           })}
@@ -156,7 +169,8 @@ const styles = StyleSheet.create({
   address: { fontFamily: FontFamily.regular, fontSize: 14, color: AppColors.textSecondary, marginTop: 8 },
   visit: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 8 },
   visitText: { fontFamily: FontFamily.semiBold, fontSize: 12 },
-  mapBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-end', marginTop: 4, padding: 6 },
+  actions: { flexDirection: 'row', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 8, marginTop: 4 },
+  mapBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, padding: 6 },
   notice: { backgroundColor: AppColors.surface, borderRadius: 14, borderWidth: 1, borderColor: AppColors.border, padding: 14 },
   noticeText: { fontFamily: FontFamily.regular, fontSize: 14, color: AppColors.textSecondary },
 });
