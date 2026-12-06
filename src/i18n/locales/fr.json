@@ -173,5 +173,49 @@
     "guides": "Guides",
     "sos": "Urgence",
     "community": "Communauté"
+  },
+  "services": {
+    "title": "Services payants",
+    "subtitle": "Les fonctions de base restent gratuites. Vous ne payez que l'aide supplémentaire dont vous avez besoin.",
+    "all": "Tous",
+    "empty": "Aucun service n'est disponible pour le moment.",
+    "load_error": "Impossible de charger les services : {error}",
+    "free": "Gratuit",
+    "categories": {
+      "ai": "IA",
+      "guide": "Guides",
+      "buddy": "Buddy",
+      "city": "Ville"
+    },
+    "units": {
+      "per_document": "par document",
+      "per_pack": "par pack",
+      "per_task": "par démarche",
+      "per_session": "par séance",
+      "per_hour": "par heure",
+      "per_service": "par service",
+      "free": "gratuit"
+    },
+    "duration_minutes": "{count} min",
+    "delivery_title": "Mode de livraison",
+    "delivery": {
+      "credit": "Ajouté à votre compte juste après le paiement.",
+      "request": "Votre demande est transmise à notre équipe et traitée personnellement.",
+      "appointment": "Vous choisissez un buddy et un horaire. Votre rendez-vous est organisé après le paiement."
+    },
+    "price_title": "Tarif",
+    "terms_title": "Annulation et remboursement",
+    "terms": "Vous pouvez demander un remboursement dans Aide et remboursements. Les demandes sont examinées par notre équipe. Les crédits déjà utilisés ne sont pas remboursables.",
+    "warning": "Ces frais correspondent à un service d'assistance PoliLingo et non à des frais officiels de dossier. Aucun service payant ne garantit l'acceptation d'une démarche officielle.",
+    "appointment_title": "Rendez-vous",
+    "mode_online": "Appel vidéo en ligne",
+    "mode_in_person": "En personne",
+    "choose_buddy": "Choisir un buddy",
+    "choose_datetime": "Date et heure",
+    "pick_datetime": "Choisir la date et l'heure",
+    "select_appointment": "Choisissez un buddy, une date et une heure pour continuer.",
+    "past_time": "Veuillez choisir un horaire à venir.",
+    "continue": "Continuer",
+    "not_available": "Ce service n'est pas disponible pour le moment."
   }
 }

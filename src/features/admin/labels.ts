@@ -43,11 +43,7 @@ export const UNIT_LABEL: Record<ServiceUnit, string> = {
   free: 'ücretsiz',
 };
 
-export function money(n: number): string {
-  const [int, dec] = n.toFixed(2).split('.');
-  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return `₺${grouped}${dec === '00' ? '' : ',' + dec}`;
-}
+export { money } from '@/features/services/format';
 
 export function dateTime(d: Date | null): string {
   if (!d) return '—';

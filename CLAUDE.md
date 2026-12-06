@@ -32,6 +32,7 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
 - Bölüm 0 (docs/DEMO_PLANI.md, işlem başı ücretlendirme) — yeni, Flutter bunları kullanmaz:
   - `users/{uid}`: ek alanlar `role` (`"admin"`, yalnızca konsoldan elle), `credits` (`aiQuestions`, `documentAnalysis`), `aiDaily` (`date`, `used`)
   - `services/{id}`: name/description (6 dil haritası), category, unit, price, currency, durationMinutes, active, order, delivery, grants, relatedGuideId, relatedBuddyId (`src/features/services/`)
+  - `support_requests/{id}`: uid, userEmail, orderId?, type (`help|refund`), message, status (`open|resolved`), createdAt
   - `orders/{id}`: uid, userName, userEmail, serviceId, serviceName, unit, price, currency, grants, status, createdAt, updatedAt, paidAt, appointment, note (hizmet adı ve fiyatı sipariş anındaki kopya)
   - Yeni kural taslağı: `docs/firestore.rules` (tam dosya değil; mevcut kurallarla birleştirilecek)
 - Storage: `profile_photos/{uid}/profile`
@@ -57,6 +58,8 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
 - [x] Aşama 5: toparlama (dev-check ve ComingSoon silindi, README.md yazıldı, genel kontrol)
 
 - [ ] Bölüm 0 / Aşama A (altyapı): [x] A1 tipler + seed (6 dil) + servis fonksiyonları + kural taslağı · [x] A2 yönetici paneli (`src/app/admin.tsx`, `src/features/admin/`, yalnızca Türkçe; profil çekmecesinde `role==='admin'` ise satır). `ordersApi.ts`: `useAllOrders` (admin), `useMyOrders(uid)` (where uid==, sıralama istemcide). **GEÇİCİ: Siparişler sekmesindeki 'Örnek sipariş oluştur' butonu ve `createSampleOrder` Aşama B'de (gerçek satın alma akışı gelince) kaldırılacak.**
+
+- [ ] Bölüm 0 / Aşama B (satın alma): [x] B1 katalog `/services` + detay `/services/[id]` (`src/features/services/ServiceCard.tsx`, `DateTimeField.tsx`; yeni çeviri anahtarları `services.*` 6 dilde; Home kartı + profil çekmecesi satırı; buddy hizmetlerinde buddy+tarih/saat seçimi, çakışma kontrolü Aşama C'de `bookings` ile) · [ ] B2 ödeme onayı + teslimat (siparişi doğrudan `paid` yaz; hak+sipariş tek transaction; örnek sipariş butonunu kaldır) · [ ] B3 Satın alımlarım / Ödeme geçmişi / Yardım ve iadeler (`support_requests` koleksiyonu + admin 'Destek' sekmesi; kullanıcı yalnızca `refund_requested` yapabilir)
 
 ## Notlar
 - Arapça RTL: `I18nManager.forceRTL` tam etki için uygulama yeniden başlatması ister.

@@ -416,5 +416,49 @@
     "settings": "Settings",
     "logout": "Logout",
     "clear": "Clear"
+  },
+  "services": {
+    "title": "Premium Services",
+    "subtitle": "Core features stay free. Pay only for the extra help you need.",
+    "all": "All",
+    "empty": "No services are available right now.",
+    "load_error": "Services could not be loaded: {error}",
+    "free": "Free",
+    "categories": {
+      "ai": "AI",
+      "guide": "Guides",
+      "buddy": "Buddy",
+      "city": "City"
+    },
+    "units": {
+      "per_document": "per document",
+      "per_pack": "per pack",
+      "per_task": "per task",
+      "per_session": "per session",
+      "per_hour": "per hour",
+      "per_service": "per service",
+      "free": "free"
+    },
+    "duration_minutes": "{count} min",
+    "delivery_title": "How it is delivered",
+    "delivery": {
+      "credit": "Added to your account right after payment.",
+      "request": "Your request goes to our team and is handled personally.",
+      "appointment": "You choose a buddy and a time. Your appointment is arranged after payment."
+    },
+    "price_title": "Price",
+    "terms_title": "Cancellation and refunds",
+    "terms": "You can request a refund from Help & Refunds. Requests are reviewed by our team. Credits that were already used cannot be refunded.",
+    "warning": "This fee is for PoliLingo support services, not an official application fee. No paid service guarantees that an official application will be accepted.",
+    "appointment_title": "Appointment",
+    "mode_online": "Online video call",
+    "mode_in_person": "In person",
+    "choose_buddy": "Choose a buddy",
+    "choose_datetime": "Date and time",
+    "pick_datetime": "Choose date and time",
+    "select_appointment": "Choose a buddy, a date and a time to continue.",
+    "past_time": "Please choose a time in the future.",
+    "continue": "Continue",
+    "not_available": "This service is not available right now."
   }
 }

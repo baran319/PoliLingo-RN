@@ -110,6 +110,21 @@ export function useServices(onlyActive = true): Live<Service[]> {
   return state;
 }
 
+/** Tek hizmeti canlı dinler (pasif olsa da döner; `active` alanına bak). `data` null ise bulunamadı. */
+export function useService(id: string | undefined): Live<Service> & { notFound: boolean } {
+  const [state, setState] = useState<Live<Service> & { notFound: boolean; id?: string }>({ data: null, loading: true, error: null, notFound: false });
+  useEffect(() => {
+    if (!id) return;
+    return onSnapshot(
+      doc(db, 'services', id),
+      (snap) => setState({ id, data: snap.exists() ? parseService(snap.id, snap.data()) : null, loading: false, error: null, notFound: !snap.exists() }),
+      (e) => setState({ id, data: null, loading: false, error: e.message, notFound: false }),
+    );
+  }, [id]);
+  if (!id || state.id !== id) return { data: null, loading: !!id, error: null, notFound: false };
+  return state;
+}
+
 /** Örnek kataloğu yükler (yalnızca admin). Var olan hizmetlerin üzerine yazmaz. Eklenen sayıyı döner. */
 export async function seedServices(): Promise<number> {
   let added = 0;

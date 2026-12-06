@@ -173,5 +173,49 @@
     "guides": "Guías",
     "sos": "Emergencias",
     "community": "Comunidad"
+  },
+  "services": {
+    "title": "Servicios de pago",
+    "subtitle": "Las funciones básicas siguen siendo gratuitas. Solo pagas por la ayuda adicional que necesites.",
+    "all": "Todos",
+    "empty": "No hay servicios disponibles por ahora.",
+    "load_error": "No se pudieron cargar los servicios: {error}",
+    "free": "Gratis",
+    "categories": {
+      "ai": "IA",
+      "guide": "Guías",
+      "buddy": "Buddy",
+      "city": "Ciudad"
+    },
+    "units": {
+      "per_document": "por documento",
+      "per_pack": "por paquete",
+      "per_task": "por trámite",
+      "per_session": "por sesión",
+      "per_hour": "por hora",
+      "per_service": "por servicio",
+      "free": "gratis"
+    },
+    "duration_minutes": "{count} min",
+    "delivery_title": "Cómo se entrega",
+    "delivery": {
+      "credit": "Se añade a tu cuenta justo después del pago.",
+      "request": "Tu solicitud llega a nuestro equipo y se atiende de forma personal.",
+      "appointment": "Eliges un buddy y una hora. Tu cita se organiza después del pago."
+    },
+    "price_title": "Precio",
+    "terms_title": "Cancelación y reembolsos",
+    "terms": "Puedes solicitar un reembolso en Ayuda y reembolsos. Nuestro equipo revisa las solicitudes. Los créditos ya utilizados no se pueden reembolsar.",
+    "warning": "Esta tarifa corresponde a un servicio de apoyo de PoliLingo y no es una tasa oficial de solicitud. Ningún servicio de pago garantiza que un trámite oficial sea aceptado.",
+    "appointment_title": "Cita",
+    "mode_online": "Videollamada en línea",
+    "mode_in_person": "Presencial",
+    "choose_buddy": "Elige un buddy",
+    "choose_datetime": "Fecha y hora",
+    "pick_datetime": "Elige fecha y hora",
+    "select_appointment": "Elige un buddy, una fecha y una hora para continuar.",
+    "past_time": "Elige una hora futura.",
+    "continue": "Continuar",
+    "not_available": "Este servicio no está disponible por ahora."
   }
 }

@@ -87,14 +87,37 @@ service cloud.firestore {
         || (request.auth != null && resource.data.uid == request.auth.uid);
 
       // Admin her şeyi günceller. Kullanıcı yalnızca kendi siparişinin durumunu
-      // 'refund_requested' veya 'cancelled' yapabilir, başka alan değiştiremez.
+      // 'refund_requested' yapabilir (iptali yalnızca admin yapar), başka alan değiştiremez.
       allow update: if isAdmin() || (
         request.auth != null
         && resource.data.uid == request.auth.uid
-        && request.resource.data.status in ['refund_requested', 'cancelled']
+        && request.resource.data.status == 'refund_requested'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
       );
 
+      allow delete: if false;
+    }
+
+    // Destek / iade mesajları (Yardım ve İadeler ekranı)
+    match /support_requests/{requestId} {
+      // Giriş yapmış kullanıcı yalnızca kendi adına, 'open' durumunda ve izin verilen alanlarla oluşturur.
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'userEmail', 'orderId', 'type', 'message', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'type', 'message', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.type in ['help', 'refund']
+        && request.resource.data.status == 'open'
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.createdAt == request.time;
+
+      // Kullanıcı kendi taleplerini, admin hepsini okur. Kullanıcı tarafı sorgular where('uid','==',uid) içermeli.
+      allow read: if isAdmin()
+        || (request.auth != null && resource.data.uid == request.auth.uid);
+
+      // Yalnızca admin günceller (ör. status: 'resolved').
+      allow update: if isAdmin();
       allow delete: if false;
     }
 

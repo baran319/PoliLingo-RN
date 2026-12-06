@@ -416,5 +416,49 @@
     "settings": "Ayarlar",
     "logout": "Çıkış Yap",
     "clear": "Temizle"
+  },
+  "services": {
+    "title": "Ücretli Hizmetler",
+    "subtitle": "Temel özellikler ücretsiz kalır. Yalnızca ihtiyaç duyduğun ek yardım için ödersin.",
+    "all": "Tümü",
+    "empty": "Şu anda sunulan bir hizmet yok.",
+    "load_error": "Hizmetler yüklenemedi: {error}",
+    "free": "Ücretsiz",
+    "categories": {
+      "ai": "AI",
+      "guide": "Rehberler",
+      "buddy": "Buddy",
+      "city": "Şehir"
+    },
+    "units": {
+      "per_document": "belge başına",
+      "per_pack": "paket başına",
+      "per_task": "işlem başına",
+      "per_session": "seans başına",
+      "per_hour": "saat başına",
+      "per_service": "hizmet başına",
+      "free": "ücretsiz"
+    },
+    "duration_minutes": "{count} dk",
+    "delivery_title": "Nasıl teslim edilir",
+    "delivery": {
+      "credit": "Ödemeden hemen sonra hesabına eklenir.",
+      "request": "Talebin ekibimize iletilir ve kişisel olarak ilgilenilir.",
+      "appointment": "Bir buddy ve saat seçersin. Randevun ödemeden sonra ayarlanır."
+    },
+    "price_title": "Ücret",
+    "terms_title": "İptal ve iade",
+    "terms": "İade talebini Yardım ve İadeler bölümünden oluşturabilirsin. Talepler ekibimiz tarafından incelenir. Kullanılmış haklar iade edilemez.",
+    "warning": "Bu ücret PoliLingo destek hizmeti içindir, resmî başvuru harcı değildir. Hiçbir ücretli hizmet resmî işlemin kabulünü garanti etmez.",
+    "appointment_title": "Randevu",
+    "mode_online": "Çevrim içi görüntülü görüşme",
+    "mode_in_person": "Yüz yüze",
+    "choose_buddy": "Bir buddy seç",
+    "choose_datetime": "Tarih ve saat",
+    "pick_datetime": "Tarih ve saat seç",
+    "select_appointment": "Devam etmek için bir buddy, tarih ve saat seç.",
+    "past_time": "Lütfen ileri bir zaman seç.",
+    "continue": "Devam et",
+    "not_available": "Bu hizmet şu anda sunulmuyor."
   }
 }

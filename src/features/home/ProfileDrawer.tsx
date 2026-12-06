@@ -113,6 +113,12 @@ export function ProfileDrawer({ visible, onClose, user, profile, displayName, in
             onPress={() => close(() => router.push({ pathname: '/language', params: { from: 'home' } }))}
           />
 
+          <ActionTile
+            icon={<Ionicons name="pricetag-outline" size={22} color={AppColors.primaryDark} />}
+            color={AppColors.primaryDark}
+            title={t('services.title')}
+            onPress={() => go('/services')}
+          />
           {profile?.role === 'admin' ? (
             <ActionTile
               icon={<Ionicons name="shield-checkmark-outline" size={22} color={AppColors.primaryDark} />}
