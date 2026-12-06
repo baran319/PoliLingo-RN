@@ -14,6 +14,8 @@ export type Buddy = {
   helped: number;
   bio: string;
   avatarColor: string;
+  /** Örnek müsaitlik: buddy'nin her gün randevu verebildiği saatler (yerel saat, saat başı). */
+  availableHours: number[];
 };
 
 // Flutter buddy_screen.dart `mockBuddies` ile aynı (backend yok, yerel örnek veri).
@@ -33,6 +35,7 @@ export const BUDDIES: Buddy[] = [
     bio:
       'Hi! I am a 4th year engineering student. I love helping international students settle in Istanbul. Ask me anything about residence permits, student life or Istanbul hidden gems!',
     avatarColor: AppColors.primary,
+    availableHours: [17, 18, 19, 20],
   },
   {
     id: '2',
@@ -49,6 +52,7 @@ export const BUDDIES: Buddy[] = [
     bio:
       'Language enthusiast and 3rd year linguistics student. I can help you with Turkish bureaucracy, university registration, and making local friends!',
     avatarColor: AppColors.secondary,
+    availableHours: [9, 10, 11, 12, 13],
   },
   {
     id: '3',
@@ -65,6 +69,7 @@ export const BUDDIES: Buddy[] = [
     bio:
       'Software engineering student and tech enthusiast. I can help with university enrollment, finding apartments, and navigating Ankara city life.',
     avatarColor: '#6C3FFB',
+    availableHours: [13, 14, 15, 16, 17],
   },
   {
     id: '4',
@@ -81,6 +86,7 @@ export const BUDDIES: Buddy[] = [
     bio:
       'Medical student passionate about helping others. I can guide you through health insurance registration and finding English-speaking doctors.',
     avatarColor: '#FF6F00',
+    availableHours: [10, 11, 15, 16, 19, 20],
   },
 ];
 

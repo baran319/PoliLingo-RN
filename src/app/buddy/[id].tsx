@@ -2,11 +2,17 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BUDDIES } from '@/data/buddies';
+import { ModeChips, SlotPicker, type BookingMode } from '@/features/buddy/SlotPicker';
+import { CATEGORY_STYLE, priceLabel } from '@/features/services/ServiceCard';
+import { localized, useServices } from '@/features/services/servicesApi';
+import { Button } from '@/components/Button';
+import { showToast } from '@/store/toastStore';
 import { AppColors, FontFamily } from '@/theme';
 
 export default function BuddyDetailScreen() {
@@ -64,17 +70,7 @@ export default function BuddyDetailScreen() {
             ))}
           </View>
 
-          {/* Flutter'da bu iki buton henüz bir işlem yapmıyor; aynı bırakıldı */}
-          <View style={styles.actions}>
-            <Pressable style={[styles.btn, styles.outline]}>
-              <Ionicons name="chatbubble-outline" size={20} color={AppColors.buddyColor} />
-              <Text style={[styles.btnText, { color: AppColors.buddyColor }]}>{t('buddy.message')}</Text>
-            </Pressable>
-            <Pressable style={[styles.btn, { backgroundColor: AppColors.buddyColor }]}>
-              <Ionicons name="person-add-outline" size={20} color="#fff" />
-              <Text style={[styles.btnText, { color: '#fff' }]}>{t('buddy.connect')}</Text>
-            </Pressable>
-          </View>
+          <BookSection buddyId={buddy.id} />
         </View>
       </ScrollView>
 
@@ -84,6 +80,58 @@ export default function BuddyDetailScreen() {
           <RoundButton icon="home-outline" label={t('nav.home')} onPress={() => router.navigate('/home')} />
           <RoundButton icon="heart-outline" label={t('buddy.save_buddy')} onPress={() => {}} />
         </View>
+      </View>
+    </View>
+  );
+}
+
+const BOOK_IDS = ['buddy-volunteer', 'buddy-video', 'buddy-physical'];
+
+function BookSection({ buddyId }: { buddyId: string }) {
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const { data: services } = useServices(true);
+  const options = BOOK_IDS.map((id) => services?.find((x) => x.id === id)).filter((x) => !!x);
+  const [pick, setPick] = useState<string | null>(null);
+  const [mode, setMode] = useState<BookingMode>('online');
+  const [when, setWhen] = useState<Date | null>(null);
+  const selected = options.find((o) => o.id === pick) ?? options[0];
+  if (!selected) return null;
+
+  const effMode: BookingMode = selected.id === 'buddy-physical' ? 'in_person' : selected.id === 'buddy-volunteer' ? mode : 'online';
+  const next = () => {
+    if (!when) return showToast(t('services.select_appointment'));
+    router.push({ pathname: '/checkout/[id]', params: { id: selected.id, buddyId, startAt: when.toISOString(), mode: effMode } });
+  };
+
+  return (
+    <View style={{ marginTop: 26, gap: 10 }}>
+      <Text style={[styles.heading, { marginBottom: 0 }]}>{t('buddy.book_title')}</Text>
+      <Text style={styles.subLabel}>{t('buddy.choose_option')}</Text>
+      {options.map((o) => {
+        const on = o.id === selected.id;
+        const st = CATEGORY_STYLE[o.category];
+        return (
+          <Pressable key={o.id} onPress={() => setPick(o.id)} style={[styles.option, on && styles.optionOn]}>
+            <View style={[styles.optIcon, { backgroundColor: st.bg }]}>{st.icon(st.color, 20)}</View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.optName}>{localized(o.name, i18n.language)}</Text>
+              <Text style={styles.optSub}>{priceLabel(o, t)}</Text>
+            </View>
+            {on ? <Ionicons name="checkmark-circle" size={22} color={AppColors.buddyColor} /> : null}
+          </Pressable>
+        );
+      })}
+      {selected.id === 'buddy-volunteer' ? (
+        <>
+          <Text style={styles.subLabel}>{t('buddy.choose_mode')}</Text>
+          <ModeChips value={mode} onChange={setMode} />
+        </>
+      ) : null}
+      <Text style={styles.subLabel}>{t('buddy.choose_slot')}</Text>
+      <SlotPicker buddyId={buddyId} value={when} onChange={setWhen} />
+      <View style={{ marginTop: 8, marginBottom: 20 }}>
+        <Button title={t('services.continue')} onPress={next} />
       </View>
     </View>
   );
@@ -127,8 +175,10 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { borderRadius: 8, paddingHorizontal: 12, paddingVertical: 8 },
   chipText: { fontFamily: FontFamily.medium, fontSize: 14 },
-  actions: { flexDirection: 'row', gap: 12, marginTop: 28, marginBottom: 20 },
-  btn: { flex: 1, minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 14 },
-  outline: { borderWidth: 1.5, borderColor: AppColors.buddyColor },
-  btnText: { fontFamily: FontFamily.semiBold, fontSize: 16 },
+  subLabel: { fontFamily: FontFamily.medium, fontSize: 13, color: AppColors.textSecondary },
+  option: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, backgroundColor: AppColors.surface, borderRadius: 14, borderWidth: 1, borderColor: AppColors.border },
+  optionOn: { borderColor: AppColors.buddyColor, backgroundColor: AppColors.buddyColorLight },
+  optIcon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  optName: { fontFamily: FontFamily.bold, fontSize: 14, color: AppColors.textPrimary },
+  optSub: { fontFamily: FontFamily.regular, fontSize: 12, color: AppColors.textSecondary, marginTop: 2 },
 });

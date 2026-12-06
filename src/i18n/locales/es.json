@@ -249,7 +249,8 @@
     "success_appointment": "Hemos recibido tu solicitud de cita con {buddy} para el {date}.",
     "open_ai": "Abrir el asistente de IA",
     "more_services": "Volver a servicios",
-    "go_home": "Ir al inicio"
+    "go_home": "Ir al inicio",
+    "slot_taken": "Esta hora acaba de ser reservada por otra persona. Elige otra."
   },
   "purchases": {
     "title": "Mis compras",
@@ -320,5 +321,15 @@
       "open": "Abierta",
       "resolved": "Resuelta"
     }
+  },
+  "buddy": {
+    "book_title": "Reservar un buddy",
+    "book_btn": "Reservar",
+    "choose_option": "Elige el tipo de sesión",
+    "choose_mode": "¿Cómo prefieres reunirte?",
+    "choose_slot": "Elige día y hora",
+    "no_slots": "No hay horas libres este día.",
+    "booked": "Ocupado",
+    "pick_buddy_first": "Primero elige un buddy."
   }
 }

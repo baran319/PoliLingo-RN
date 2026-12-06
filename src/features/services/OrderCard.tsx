@@ -3,8 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { STATUS_COLOR } from '@/features/admin/labels';
 import { AppColors, FontFamily } from '@/theme';
-import { dateTimeLabel } from './DateTimeField';
-import { money } from './format';
+import { dateTimeLabel, money } from './format';
 import { localized } from './servicesApi';
 import type { Order } from './types';
 

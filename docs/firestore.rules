@@ -121,5 +121,32 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Buddy randevu kayıtları (çakışma kontrolü). Belge kimliği: {buddyId}_{saat}, saat = floor(startAt ms / 3600000).
+    // Aynı kimlik ikinci kez oluşturulamaz (update yok), bu yüzden aynı saat iki kez alınamaz.
+    // Kayıtta uid YOK (başkalarının randevusunu kimin aldığı görünmesin); yalnızca dolu saatler okunur.
+    match /bookings/{bookingId} {
+      allow read: if request.auth != null;
+
+      // Kayıt, aynı işlemde (transaction) yazılan kullanıcının kendi siparişine bağlı olmalıdır.
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['buddyId', 'startAt', 'orderId', 'createdAt'])
+        && request.resource.data.keys().hasAll(['buddyId', 'startAt', 'orderId', 'createdAt'])
+        && request.resource.data.buddyId is string
+        && request.resource.data.orderId is string
+        && request.resource.data.startAt is timestamp
+        && request.resource.data.createdAt == request.time
+        && bookingId == request.resource.data.buddyId + '_'
+             + string(int(request.resource.data.startAt.toMillis() / 3600000))
+        && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.appointment.buddyId
+             == request.resource.data.buddyId
+        && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.appointment.startAt
+             == request.resource.data.startAt;
+
+      allow update: if false;
+      // Admin, iptal/iade edilen randevunun saatini yeniden açar.
+      allow delete: if isAdmin();
+    }
+
   }
 }

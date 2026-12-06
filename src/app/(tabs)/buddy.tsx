@@ -5,6 +5,7 @@ import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } fr
 
 import { AppHeader } from '@/components/AppHeader';
 import { BUDDIES } from '@/data/buddies';
+import { ConnectionsList } from '@/features/buddy/ConnectionsList';
 import { BuddyCard } from '@/features/buddy/BuddyCard';
 import { AppColors, FontFamily } from '@/theme';
 
@@ -69,17 +70,7 @@ export default function BuddyScreen() {
           />
         </>
       ) : (
-        <View style={styles.empty}>
-          <View style={styles.emptyIcon}>
-            <Ionicons name="people-outline" size={40} color={AppColors.buddyColor} />
-          </View>
-          <Text style={styles.emptyTitle}>{t('buddy.no_connections')}</Text>
-          <Text style={styles.emptySub}>{t('buddy.connect_prompt')}</Text>
-          <Pressable onPress={() => setTab('browse')} style={styles.browseBtn}>
-            <Ionicons name="search" size={20} color="#fff" />
-            <Text style={styles.browseText}>{t('buddy.browse')}</Text>
-          </Pressable>
-        </View>
+        <ConnectionsList onBrowse={() => setTab('browse')} />
       )}
     </View>
   );
@@ -99,9 +90,4 @@ const styles = StyleSheet.create({
   chipText: { fontFamily: FontFamily.semiBold, fontSize: 13, color: AppColors.textSecondary },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 8 },
   emptyText: { fontFamily: FontFamily.semiBold, fontSize: 16, color: AppColors.textSecondary, textAlign: 'center', marginTop: 4 },
-  emptyIcon: { width: 80, height: 80, borderRadius: 24, backgroundColor: AppColors.buddyColorLight, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
-  emptyTitle: { fontFamily: FontFamily.bold, fontSize: 18, color: AppColors.textPrimary },
-  emptySub: { fontFamily: FontFamily.regular, fontSize: 14, color: AppColors.textSecondary, textAlign: 'center' },
-  browseBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: AppColors.buddyColor, borderRadius: 14, paddingHorizontal: 24, paddingVertical: 14, marginTop: 12 },
-  browseText: { fontFamily: FontFamily.semiBold, fontSize: 16, color: '#fff' },
 });

@@ -8,8 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppHeader } from '@/components/AppHeader';
 import { Button } from '@/components/Button';
 import { BUDDIES } from '@/data/buddies';
-import { dateTimeLabel } from '@/features/services/DateTimeField';
-import { money } from '@/features/services/format';
+import { dateTimeLabel, money } from '@/features/services/format';
 import { PurchaseError, purchaseService } from '@/features/services/ordersApi';
 import { CATEGORY_STYLE, priceLabel } from '@/features/services/ServiceCard';
 import { localized, useService } from '@/features/services/servicesApi';
@@ -29,7 +28,7 @@ export default function CheckoutScreen() {
   const insets = useSafeAreaInsets();
   const user = useAuthStore((s) => s.user);
   const ready = useAuthStore((s) => s.ready);
-  const { id, buddyId, startAt } = useLocalSearchParams<{ id: string; buddyId?: string; startAt?: string }>();
+  const { id, buddyId, startAt, mode: modeParam } = useLocalSearchParams<{ id: string; buddyId?: string; startAt?: string; mode?: string }>();
   const { data: service, loading, error } = useService(id);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -61,7 +60,8 @@ export default function CheckoutScreen() {
   }
 
   const isFree = service.price === 0;
-  const mode = service.id === 'buddy-physical' ? 'in_person' : 'online';
+  const isBuddy = service.category === 'buddy';
+  const mode = service.id === 'buddy-physical' ? 'in_person' : service.id === 'buddy-volunteer' && modeParam === 'in_person' ? 'in_person' : 'online';
   const st = CATEGORY_STYLE[service.category];
   const name = localized(service.name, i18n.language);
 
@@ -69,7 +69,7 @@ export default function CheckoutScreen() {
 
   const confirm = async () => {
     if (!user || submitting.current) return;
-    if (service.delivery === 'appointment' && (!hasAppointment || isPast(when!))) {
+    if (isBuddy && (!hasAppointment || isPast(when!))) {
       showToast(t('services.select_appointment'));
       return;
     }
@@ -79,14 +79,14 @@ export default function CheckoutScreen() {
       const orderId = await purchaseService({
         user,
         service,
-        appointment: service.delivery === 'appointment' && hasAppointment ? { buddyId: buddy!.id, startAt: when!, mode } : null,
+        appointment: isBuddy && hasAppointment ? { buddyId: buddy!.id, startAt: when!, mode } : null,
         note,
       });
       setDone({ orderId });
     } catch (e) {
       if (e instanceof PurchaseError) {
-        showToast(t(e.code === 'price_changed' ? 'checkout.price_changed' : 'checkout.unavailable'));
-        if (e.code === 'price_changed' && router.canGoBack()) router.back();
+        showToast(t(e.code === 'price_changed' ? 'checkout.price_changed' : e.code === 'slot_taken' ? 'checkout.slot_taken' : 'checkout.unavailable'));
+        if ((e.code === 'price_changed' || e.code === 'slot_taken') && router.canGoBack()) router.back();
       } else {
         showToast(t('checkout.failed', { error: e instanceof Error ? e.message : String(e) }));
       }
@@ -109,7 +109,7 @@ export default function CheckoutScreen() {
               <Text style={styles.sub}>{priceLabel(service, t)}</Text>
             </View>
           </View>
-          {service.delivery === 'appointment' && hasAppointment ? (
+          {isBuddy && hasAppointment ? (
             <View style={styles.detail}>
               <Line label={t('checkout.buddy')} value={buddy!.name} />
               <Line label={t('checkout.appointment')} value={dateTimeLabel(when!)} />
@@ -167,8 +167,8 @@ function Success({ service, orderId, buddyName, when }: { service: Service; orde
   const lines: string[] = [];
   if (ai > 0) lines.push(t('checkout.success_ai', { count: ai }));
   if (doc > 0) lines.push(t('checkout.success_doc', { count: doc }));
-  if (service.delivery === 'appointment' && buddyName && when) lines.push(t('checkout.success_appointment', { buddy: buddyName, date: dateTimeLabel(when) }));
-  if (service.delivery === 'request') lines.push(t('checkout.success_request'));
+  if (buddyName && when) lines.push(t('checkout.success_appointment', { buddy: buddyName, date: dateTimeLabel(when) }));
+  if (service.delivery === 'request' && !(buddyName && when)) lines.push(t('checkout.success_request'));
 
   return (
     <View style={styles.screen}>

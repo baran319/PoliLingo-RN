@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppHeader } from '@/components/AppHeader';
 import { Button } from '@/components/Button';
 import { BUDDIES } from '@/data/buddies';
-import { DateTimeField } from '@/features/services/DateTimeField';
+import { ModeChips, SlotPicker, type BookingMode } from '@/features/buddy/SlotPicker';
 import { CATEGORY_STYLE, priceLabel } from '@/features/services/ServiceCard';
 import { localized, useService } from '@/features/services/servicesApi';
 import { showToast } from '@/store/toastStore';
@@ -22,6 +22,7 @@ export default function ServiceDetailScreen() {
   const { data: service, loading, error } = useService(id);
   const [buddyId, setBuddyId] = useState<string | null>(typeof presetBuddy === 'string' ? presetBuddy : null);
   const [when, setWhen] = useState<Date | null>(null);
+  const [chosenMode, setChosenMode] = useState<BookingMode>('online');
 
   if (loading) {
     return (
@@ -41,17 +42,18 @@ export default function ServiceDetailScreen() {
   }
 
   const st = CATEGORY_STYLE[service.category];
-  const needsAppointment = service.delivery === 'appointment';
-  const mode = service.id === 'buddy-physical' ? 'in_person' : 'online';
+  const needsAppointment = service.category === 'buddy';
+  const isVolunteer = service.id === 'buddy-volunteer';
+  const mode: BookingMode = isVolunteer ? chosenMode : service.id === 'buddy-physical' ? 'in_person' : 'online';
 
   const next = () => {
     if (needsAppointment) {
       if (!buddyId || !when) return showToast(t('services.select_appointment'));
-      if (when.getTime() <= Date.now()) return showToast(t('services.past_time'));
+      if (when!.getTime() <= Date.now()) return showToast(t('services.past_time'));
     }
     router.push({
       pathname: '/checkout/[id]',
-      params: needsAppointment ? { id: service.id, buddyId: buddyId!, startAt: when!.toISOString() } : { id: service.id },
+      params: needsAppointment ? { id: service.id, buddyId: buddyId!, startAt: when!.toISOString(), mode } : { id: service.id },
     });
   };
 
@@ -76,16 +78,20 @@ export default function ServiceDetailScreen() {
         {needsAppointment ? (
           <>
             <Text style={styles.section}>{t('services.appointment_title')}</Text>
-            <View style={styles.modeRow}>
-              <Ionicons name={mode === 'online' ? 'videocam-outline' : 'walk-outline'} size={18} color={AppColors.primary} />
-              <Text style={styles.modeText}>{t(mode === 'online' ? 'services.mode_online' : 'services.mode_in_person')}</Text>
-            </View>
+            {isVolunteer ? (
+              <ModeChips value={chosenMode} onChange={setChosenMode} />
+            ) : (
+              <View style={styles.modeRow}>
+                <Ionicons name={mode === 'online' ? 'videocam-outline' : 'walk-outline'} size={18} color={AppColors.primary} />
+                <Text style={styles.modeText}>{t(mode === 'online' ? 'services.mode_online' : 'services.mode_in_person')}</Text>
+              </View>
+            )}
             <Text style={styles.label}>{t('services.choose_buddy')}</Text>
             <View style={{ gap: 8 }}>
               {BUDDIES.map((b) => {
                 const on = b.id === buddyId;
                 return (
-                  <Pressable key={b.id} onPress={() => setBuddyId(b.id)} style={[styles.buddy, on && styles.buddyOn]}>
+                  <Pressable key={b.id} onPress={() => { setBuddyId(b.id); setWhen(null); }} style={[styles.buddy, on && styles.buddyOn]}>
                     <View style={[styles.avatar, { backgroundColor: b.avatarColor }]}>
                       <Text style={styles.avatarText}>{b.initials}</Text>
                     </View>
@@ -99,7 +105,7 @@ export default function ServiceDetailScreen() {
               })}
             </View>
             <Text style={styles.label}>{t('services.choose_datetime')}</Text>
-            <DateTimeField value={when} onChange={setWhen} />
+            <SlotPicker buddyId={buddyId} value={when} onChange={setWhen} />
           </>
         ) : null}
 

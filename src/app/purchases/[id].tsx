@@ -5,8 +5,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-nat
 import { AppHeader } from '@/components/AppHeader';
 import { Button } from '@/components/Button';
 import { BUDDIES } from '@/data/buddies';
-import { dateTimeLabel } from '@/features/services/DateTimeField';
-import { money } from '@/features/services/format';
+import { dateTimeLabel, money } from '@/features/services/format';
 import { useMyOrders } from '@/features/services/ordersApi';
 import { orderNo, StatusBadge } from '@/features/services/OrderCard';
 import { localized } from '@/features/services/servicesApi';

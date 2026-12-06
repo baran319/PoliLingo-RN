@@ -18,7 +18,7 @@ export function OrdersTab() {
     setSelected(null);
     if (!order) return;
     try {
-      await updateOrderStatus(order.id, status as OrderStatus);
+      await updateOrderStatus(order, status as OrderStatus);
       showToast(`Durum: ${STATUS_LABEL[status as OrderStatus]}`);
     } catch (e) {
       showToast(`Güncellenemedi: ${e instanceof Error ? e.message : String(e)}`);

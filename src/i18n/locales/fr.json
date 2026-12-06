@@ -249,7 +249,8 @@
     "success_appointment": "Votre demande de rendez-vous avec {buddy} pour le {date} a été reçue.",
     "open_ai": "Ouvrir l'assistant IA",
     "more_services": "Retour aux services",
-    "go_home": "Aller à l'accueil"
+    "go_home": "Aller à l'accueil",
+    "slot_taken": "Ce créneau vient d'être réservé par quelqu'un d'autre. Veuillez en choisir un autre."
   },
   "purchases": {
     "title": "Mes achats",
@@ -320,5 +321,15 @@
       "open": "Ouverte",
       "resolved": "Résolue"
     }
+  },
+  "buddy": {
+    "book_title": "Réserver un buddy",
+    "book_btn": "Réserver",
+    "choose_option": "Choisissez le type de séance",
+    "choose_mode": "Comment souhaitez-vous vous rencontrer ?",
+    "choose_slot": "Choisissez un jour et une heure",
+    "no_slots": "Aucun créneau libre ce jour-là.",
+    "booked": "Complet",
+    "pick_buddy_first": "Choisissez d'abord un buddy."
   }
 }

@@ -256,7 +256,15 @@
     "country": "Ülke",
     "about": "Hakkında",
     "back": "Geri",
-    "save_buddy": "Buddy'yi kaydet"
+    "save_buddy": "Buddy'yi kaydet",
+    "book_title": "Buddy ile randevu al",
+    "book_btn": "Randevu al",
+    "choose_option": "Görüşme türünü seç",
+    "choose_mode": "Nasıl görüşmek istersin?",
+    "choose_slot": "Gün ve saat seç",
+    "no_slots": "Bu günde boş saat yok.",
+    "booked": "Dolu",
+    "pick_buddy_first": "Önce bir buddy seç."
   },
   "guides": {
     "title": "Adım Adım Rehberler",
@@ -492,7 +500,8 @@
     "success_appointment": "{buddy} ile {date} tarihli randevu talebin alındı.",
     "open_ai": "AI Asistan'ı aç",
     "more_services": "Hizmetlere dön",
-    "go_home": "Ana sayfaya git"
+    "go_home": "Ana sayfaya git",
+    "slot_taken": "Bu saat az önce başka biri tarafından alındı. Lütfen başka bir saat seç."
   },
   "purchases": {
     "title": "Satın Alımlarım",

@@ -256,7 +256,15 @@
     "country": "Country",
     "about": "About",
     "back": "Back",
-    "save_buddy": "Save buddy"
+    "save_buddy": "Save buddy",
+    "book_title": "Book a Buddy",
+    "book_btn": "Book",
+    "choose_option": "Choose a session type",
+    "choose_mode": "How would you like to meet?",
+    "choose_slot": "Choose a day and time",
+    "no_slots": "No free hours on this day.",
+    "booked": "Booked",
+    "pick_buddy_first": "Choose a buddy first."
   },
   "guides": {
     "title": "Step-by-Step Guides",
@@ -492,7 +500,8 @@
     "success_appointment": "Your appointment request with {buddy} for {date} was received.",
     "open_ai": "Open AI Assistant",
     "more_services": "Back to services",
-    "go_home": "Go to Home"
+    "go_home": "Go to Home",
+    "slot_taken": "This time was just booked by someone else. Please choose another time."
   },
   "purchases": {
     "title": "My Purchases",
