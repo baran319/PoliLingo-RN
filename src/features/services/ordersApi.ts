@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { bookingKey } from '@/features/buddy/slots';
 import { db } from '@/lib/firebase';
 import { creditsOf, parseOrder, parseService } from './servicesApi';
-import type { Order, OrderStatus, Service } from './types';
+import { DEFAULT_APPOINTMENT_MINUTES, type Order, type OrderStatus, type Service } from './types';
 
 type Live<T> = { data: T | null; loading: boolean; error: string | null };
 
@@ -91,6 +91,7 @@ export async function purchaseService({ user, service, appointment, note }: Purc
     const bookingRef = appointment ? doc(db, 'bookings', bookingKey(appointment.buddyId, appointment.startAt)) : null;
     if (bookingRef && (await tx.get(bookingRef)).exists()) throw new PurchaseError('slot_taken');
 
+    const minutes = Number.isInteger(fresh.durationMinutes) && fresh.durationMinutes! > 0 ? fresh.durationMinutes! : DEFAULT_APPOINTMENT_MINUTES;
     const hasGrants = (fresh.grants.aiQuestions ?? 0) > 0 || (fresh.grants.documentAnalysis ?? 0) > 0;
     const cur = hasGrants ? creditsOf((await tx.get(userRef)).data()) : null;
 
@@ -108,7 +109,15 @@ export async function purchaseService({ user, service, appointment, note }: Purc
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
       paidAt: serverTimestamp(),
-      appointment: appointment ? { buddyId: appointment.buddyId, startAt: Timestamp.fromDate(appointment.startAt), mode: appointment.mode } : null,
+      appointment: appointment
+        ? {
+            buddyId: appointment.buddyId,
+            startAt: Timestamp.fromDate(appointment.startAt),
+            // endAt = startAt + hizmet süresi (kural da aynısını doğrular)
+            endAt: Timestamp.fromMillis(appointment.startAt.getTime() + minutes * 60000),
+            mode: appointment.mode,
+          }
+        : null,
       note: (note ?? '').trim().slice(0, 300),
     });
 

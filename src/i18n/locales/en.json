@@ -587,11 +587,30 @@
     "requests_empty": "You have not sent any requests yet.",
     "type": {
       "help": "Help",
-      "refund": "Refund"
+      "refund": "Refund",
+      "report": "Message report"
     },
     "request_status": {
       "open": "Open",
       "resolved": "Resolved"
     }
+  },
+  "chat": {
+    "title": "Messages",
+    "send_message": "Send message",
+    "placeholder": "Write a message…",
+    "reply_as": "Reply as {buddy}…",
+    "empty": "No messages yet. Say hello!",
+    "open_until": "You can message until {date}.",
+    "expired": "This appointment has ended, you can no longer send messages.",
+    "closed": "This appointment was cancelled or refunded (or a refund is pending), so messages are closed.",
+    "send_failed": "Couldn't send. Please try again.",
+    "load_error": "Couldn't load messages: {error}",
+    "user": "User",
+    "report": "Report",
+    "reported": "Reported",
+    "report_title": "Report this message?",
+    "report_body": "Our team will review this conversation. Only use this for inappropriate or unsafe messages.",
+    "report_done": "Thanks, your report was sent."
   }
 }

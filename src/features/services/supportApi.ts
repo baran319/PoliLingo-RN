@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 
 import { db } from '@/lib/firebase';
 
-export type SupportType = 'help' | 'refund';
+export type SupportType = 'help' | 'refund' | 'report';
 export type SupportStatus = 'open' | 'resolved';
 
 /** Firestore `support_requests/{id}` */
@@ -27,7 +27,7 @@ function parse(id: string, d: Record<string, unknown>): SupportRequest {
     uid: typeof d.uid === 'string' ? d.uid : '',
     userEmail: typeof d.userEmail === 'string' ? d.userEmail : '',
     orderId: typeof d.orderId === 'string' ? d.orderId : null,
-    type: d.type === 'refund' ? 'refund' : 'help',
+    type: d.type === 'refund' ? 'refund' : d.type === 'report' ? 'report' : 'help',
     message: typeof d.message === 'string' ? d.message : '',
     status: d.status === 'resolved' ? 'resolved' : 'open',
     createdAt: d.createdAt instanceof Timestamp ? d.createdAt.toDate() : null,
@@ -92,4 +92,12 @@ export async function requestRefund(user: User, orderId: string, reason: string)
 
 export function setSupportStatus(id: string, status: SupportStatus): Promise<void> {
   return updateDoc(doc(db, 'support_requests', id), { status });
+}
+
+/** Mesaj şikâyeti: mesajı 'reported' yapar ve support_requests'e type 'report' yazar (tek batch). */
+export async function reportMessage(user: User, orderId: string, messageId: string, text: string): Promise<void> {
+  const batch = writeBatch(db);
+  batch.update(doc(db, 'orders', orderId, 'messages', messageId), { reported: true });
+  batch.set(doc(collection(db, 'support_requests')), payload(user, 'report', `Bildirilen mesaj: ${text}`, orderId));
+  await batch.commit();
 }

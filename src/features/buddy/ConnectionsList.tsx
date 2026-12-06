@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { BUDDIES } from '@/data/buddies';
+import { openChat } from '@/features/messages/openChat';
 import { dateTimeLabel } from '@/features/services/format';
 import { useMyOrders } from '@/features/services/ordersApi';
 import { StatusBadge } from '@/features/services/OrderCard';
@@ -55,7 +56,12 @@ export function ConnectionsList({ onBrowse }: { onBrowse: () => void }) {
                 {dateTimeLabel(o.appointment!.startAt)} · {t(o.appointment!.mode === 'online' ? 'services.mode_online' : 'services.mode_in_person')}
               </Text>
             </View>
-            <StatusBadge status={o.status} />
+            <View style={{ alignItems: 'flex-end', gap: 8 }}>
+              <StatusBadge status={o.status} />
+              <Pressable onPress={() => openChat(router, o, t)} hitSlop={8} accessibilityLabel={t('chat.send_message')} style={styles.msgBtn}>
+                <Ionicons name="chatbubble-ellipses-outline" size={20} color={AppColors.buddyColor} />
+              </Pressable>
+            </View>
           </Pressable>
         );
       })}
@@ -65,6 +71,7 @@ export function ConnectionsList({ onBrowse }: { onBrowse: () => void }) {
 
 const styles = StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, backgroundColor: AppColors.surface, borderRadius: 16, borderWidth: 1, borderColor: AppColors.border },
+  msgBtn: { width: 36, height: 36, borderRadius: 12, backgroundColor: AppColors.buddyColorLight, alignItems: 'center', justifyContent: 'center' },
   avatar: { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   initials: { fontFamily: FontFamily.bold, fontSize: 16, color: '#fff' },
   name: { fontFamily: FontFamily.bold, fontSize: 15, color: AppColors.textPrimary },

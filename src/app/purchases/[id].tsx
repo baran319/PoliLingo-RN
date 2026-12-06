@@ -4,6 +4,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-nat
 
 import { AppHeader } from '@/components/AppHeader';
 import { Button } from '@/components/Button';
+import { openChat } from '@/features/messages/openChat';
 import { BUDDIES } from '@/data/buddies';
 import { dateTimeLabel, money } from '@/features/services/format';
 import { useMyOrders } from '@/features/services/ordersApi';
@@ -65,8 +66,13 @@ export default function PurchaseDetailScreen() {
         </View>
 
         {order.status === 'refund_requested' ? <Text style={styles.info}>{t('purchases.refund_pending')}</Text> : null}
-        {canRefund ? (
-          <Button title={t('purchases.request_refund')} variant="outline" onPress={() => router.push({ pathname: '/help', params: { orderId: order.id } })} />
+        {canRefund || order.appointment ? (
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            {canRefund ? (
+              <Button style={{ flex: 1 }} title={t('purchases.request_refund')} variant="outline" onPress={() => router.push({ pathname: '/help', params: { orderId: order.id } })} />
+            ) : null}
+            {order.appointment ? <Button style={{ flex: 1 }} title={t('chat.send_message')} onPress={() => openChat(router, order, t)} /> : null}
+          </View>
         ) : null}
       </ScrollView>
     </View>

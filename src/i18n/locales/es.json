@@ -315,7 +315,8 @@
     "requests_empty": "Aún no has enviado solicitudes.",
     "type": {
       "help": "Ayuda",
-      "refund": "Reembolso"
+      "refund": "Reembolso",
+      "report": "Denuncia de mensaje"
     },
     "request_status": {
       "open": "Abierta",
@@ -354,5 +355,23 @@
     "doc_check_2": "Prepara tu pasaporte y los documentos originales",
     "doc_check_3": "Lleva contigo una copia de esta carta",
     "doc_disclaimer": "Este es un resultado de ejemplo fijo. Tu archivo no se subió ni se guardó. No es asesoramiento legal; consulta las fuentes oficiales."
+  },
+  "chat": {
+    "title": "Mensajes",
+    "send_message": "Enviar mensaje",
+    "placeholder": "Escribe un mensaje…",
+    "reply_as": "Responder como {buddy}…",
+    "empty": "Aún no hay mensajes. ¡Saluda!",
+    "open_until": "Puedes escribir hasta el {date}.",
+    "expired": "Esta cita ha terminado, ya no se pueden enviar mensajes.",
+    "closed": "Esta cita fue cancelada o reembolsada (o hay un reembolso pendiente), por lo que los mensajes están cerrados.",
+    "send_failed": "No se pudo enviar. Inténtalo de nuevo.",
+    "load_error": "No se pudieron cargar los mensajes: {error}",
+    "user": "Usuario",
+    "report": "Denunciar",
+    "reported": "Denunciado",
+    "report_title": "¿Denunciar este mensaje?",
+    "report_body": "Nuestro equipo revisará esta conversación. Úsalo solo para mensajes inapropiados o inseguros.",
+    "report_done": "Gracias, tu denuncia fue enviada."
   }
 }

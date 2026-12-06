@@ -46,17 +46,18 @@ export function SupportTab() {
         {list.length === 0 ? <Text style={styles.empty}>Bu filtrede talep yok.</Text> : null}
         {list.map((r) => {
           const refund = r.type === 'refund';
+          const report = r.type === 'report';
           return (
             <View key={r.id} style={styles.card}>
               <View style={styles.top}>
-                <View style={[styles.badge, { backgroundColor: (refund ? AppColors.warning : AppColors.primary) + '1F' }]}>
-                  <Text style={[styles.badgeText, { color: refund ? AppColors.warning : AppColors.primary }]}>{refund ? 'İade' : 'Yardım'}</Text>
+                <View style={[styles.badge, { backgroundColor: (refund || report ? AppColors.warning : AppColors.primary) + '1F' }]}>
+                  <Text style={[styles.badgeText, { color: refund || report ? AppColors.warning : AppColors.primary }]}>{refund ? 'İade' : report ? 'Mesaj bildirimi' : 'Yardım'}</Text>
                 </View>
                 <Text style={[styles.status, { color: r.status === 'open' ? AppColors.warning : AppColors.success }]}>{r.status === 'open' ? 'Açık' : 'Çözüldü'}</Text>
               </View>
               <Text style={styles.msg}>{r.message}</Text>
               <Text style={styles.meta}>{r.userEmail || '—'} · {dateTime(r.createdAt)}</Text>
-              {r.orderId ? <Text style={styles.meta}>Sipariş no: {r.orderId.slice(0, 6).toUpperCase()}{refund ? ' · İadeyi Siparişler sekmesinden işle' : ''}</Text> : null}
+              {r.orderId ? <Text style={styles.meta}>Sipariş no: {r.orderId.slice(0, 6).toUpperCase()}{refund ? ' · İadeyi Siparişler sekmesinden işle' : report ? ' · Sohbeti Mesajlar sekmesinden aç' : ''}</Text> : null}
               <Pressable onPress={() => toggle(r.id, r.status === 'open' ? 'resolved' : 'open')} style={styles.action}>
                 <Text style={styles.actionText}>{r.status === 'open' ? 'Çözüldü olarak işaretle' : 'Yeniden aç'}</Text>
               </Pressable>

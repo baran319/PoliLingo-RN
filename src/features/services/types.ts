@@ -29,7 +29,9 @@ export type Service = {
 
 export type OrderStatus = 'pending' | 'paid' | 'completed' | 'cancelled' | 'refund_requested' | 'refunded';
 
-export type Appointment = { buddyId: string; startAt: Date; mode: 'online' | 'in_person' };
+/** endAt = startAt + hizmet süresi (süre yoksa 60 dk); sipariş kuralı bunu doğrular, mesajlaşma bu ana kadar açıktır. */
+export type Appointment = { buddyId: string; startAt: Date; endAt: Date; mode: 'online' | 'in_person' };
+export const DEFAULT_APPOINTMENT_MINUTES = 60;
 
 /** Firestore `orders/{id}`: hizmet adı/fiyatı sipariş anındaki kopyadır. */
 export type Order = {

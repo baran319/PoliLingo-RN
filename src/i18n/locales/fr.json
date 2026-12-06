@@ -315,7 +315,8 @@
     "requests_empty": "Vous n'avez encore envoyé aucune demande.",
     "type": {
       "help": "Aide",
-      "refund": "Remboursement"
+      "refund": "Remboursement",
+      "report": "Signalement de message"
     },
     "request_status": {
       "open": "Ouverte",
@@ -354,5 +355,23 @@
     "doc_check_2": "Préparez votre passeport et les documents originaux",
     "doc_check_3": "Gardez une copie de ce courrier avec vous",
     "doc_disclaimer": "Ceci est un résultat d'exemple fixe. Votre fichier n'a pas été envoyé ni conservé. Ce n'est pas un avis juridique ; consultez les sources officielles."
+  },
+  "chat": {
+    "title": "Messages",
+    "send_message": "Envoyer un message",
+    "placeholder": "Écrire un message…",
+    "reply_as": "Répondre au nom de {buddy}…",
+    "empty": "Aucun message pour l'instant. Dites bonjour !",
+    "open_until": "Vous pouvez écrire jusqu'au {date}.",
+    "expired": "Ce rendez-vous est terminé, vous ne pouvez plus envoyer de messages.",
+    "closed": "Ce rendez-vous a été annulé ou remboursé (ou un remboursement est en attente) : la messagerie est fermée.",
+    "send_failed": "Envoi impossible. Réessayez.",
+    "load_error": "Impossible de charger les messages : {error}",
+    "user": "Utilisateur",
+    "report": "Signaler",
+    "reported": "Signalé",
+    "report_title": "Signaler ce message ?",
+    "report_body": "Notre équipe examinera cette conversation. À utiliser uniquement pour les messages inappropriés ou dangereux.",
+    "report_done": "Merci, votre signalement a été envoyé."
   }
 }

@@ -587,11 +587,30 @@
     "requests_empty": "Henüz bir talep göndermedin.",
     "type": {
       "help": "Yardım",
-      "refund": "İade"
+      "refund": "İade",
+      "report": "Mesaj bildirimi"
     },
     "request_status": {
       "open": "Açık",
       "resolved": "Çözüldü"
     }
+  },
+  "chat": {
+    "title": "Mesajlar",
+    "send_message": "Mesaj at",
+    "placeholder": "Bir mesaj yaz…",
+    "reply_as": "{buddy} adına yanıtla…",
+    "empty": "Henüz mesaj yok. Merhaba de!",
+    "open_until": "{date} tarihine kadar mesaj yazabilirsin.",
+    "expired": "Bu randevunun süresi doldu, artık mesaj gönderilemez.",
+    "closed": "Bu randevu iptal edildi ya da iade edildi (veya iade bekliyor), mesajlaşma kapalı.",
+    "send_failed": "Gönderilemedi. Lütfen tekrar dene.",
+    "load_error": "Mesajlar yüklenemedi: {error}",
+    "user": "Kullanıcı",
+    "report": "Bildir",
+    "reported": "Bildirildi",
+    "report_title": "Bu mesaj bildirilsin mi?",
+    "report_body": "Ekibimiz bu konuşmayı inceleyecek. Yalnızca uygunsuz veya güvensiz mesajlar için kullan.",
+    "report_done": "Teşekkürler, bildirimin gönderildi."
   }
 }

@@ -15,6 +15,7 @@ import { useEffect, useState } from 'react';
 import { db } from '@/lib/firebase';
 import { SERVICES_SEED } from './servicesSeed';
 import {
+  DEFAULT_APPOINTMENT_MINUTES,
   FREE_AI_QUESTIONS_PER_DAY,
   LANG_CODES,
   type AiDaily,
@@ -86,7 +87,12 @@ export function parseOrder(id: string, d: DocumentData): Order {
     updatedAt: toDate(d.updatedAt),
     paidAt: toDate(d.paidAt),
     appointment: ap
-      ? { buddyId: ap.buddyId ?? '', startAt: toDate(ap.startAt) ?? new Date(0), mode: ap.mode === 'in_person' ? 'in_person' : 'online' }
+      ? (() => {
+          const startAt = toDate(ap.startAt) ?? new Date(0);
+          // Eski siparişlerde endAt yok: 60 dk varsayımı (kural da aynısını yapar)
+          const endAt = toDate(ap.endAt) ?? new Date(startAt.getTime() + DEFAULT_APPOINTMENT_MINUTES * 60000);
+          return { buddyId: ap.buddyId ?? '', startAt, endAt, mode: ap.mode === 'in_person' ? ('in_person' as const) : ('online' as const) };
+        })()
       : null,
     note: typeof d.note === 'string' ? d.note : '',
   };

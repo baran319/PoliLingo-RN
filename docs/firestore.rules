@@ -22,6 +22,23 @@ service cloud.firestore {
         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') == 'admin';
     }
 
+    // Hizmet süresi (dakika): services.durationMinutes tam sayıysa o, yoksa 60.
+    function serviceMinutes(serviceId) {
+      let d = get(/databases/$(database)/documents/services/$(serviceId)).data.get('durationMinutes', null);
+      return d is int && d > 0 ? d : 60;
+    }
+
+    // Randevu bitişi: eski siparişlerde endAt yoksa startAt + 60 dk.
+    function appointmentEnd(order) {
+      return order.appointment.get('endAt', order.appointment.startAt + duration.value(60, 'm'));
+    }
+
+    // Mesajlaşma açık mı (durum kısmı): randevulu ve ödenmiş/tamamlanmış sipariş.
+    // cancelled, refunded, refund_requested, pending kapalıdır.
+    function chatStatusOpen(order) {
+      return order.appointment != null && order.status in ['paid', 'completed'];
+    }
+
     // Kullanıcı koleksiyonu (Enes'in kuralı + role koruması)
     match /users/{userId} {
       allow read: if request.auth != null
@@ -79,7 +96,12 @@ service cloud.firestore {
         && request.resource.data.status in ['pending', 'paid']
         && exists(/databases/$(database)/documents/services/$(request.resource.data.serviceId))
         && get(/databases/$(database)/documents/services/$(request.resource.data.serviceId)).data.price
-             == request.resource.data.price;
+             == request.resource.data.price
+        // Randevu varsa bitiş = başlangıç + hizmet süresi (kullanıcı endAt'i ileri yazıp mesajlaşmayı uzatamaz).
+        && (request.resource.data.appointment == null
+            || request.resource.data.appointment.endAt
+                 == request.resource.data.appointment.startAt
+                    + duration.value(serviceMinutes(request.resource.data.serviceId), 'm'));
 
       // Kullanıcı kendi siparişlerini, admin hepsini okur.
       // Not: Kullanıcı tarafındaki liste sorguları where('uid', '==', uid) içermeli.
@@ -96,6 +118,47 @@ service cloud.firestore {
       );
 
       allow delete: if false;
+
+      // Randevuya bağlı mesajlaşma: orders/{orderId}/messages
+      match /messages/{messageId} {
+        // Yalnızca siparişin sahibi ve admin okur (süre dolsa da eski mesajlar okunur).
+        allow read: if request.auth != null
+          && (isAdmin()
+              || get(/databases/$(database)/documents/orders/$(orderId)).data.uid == request.auth.uid);
+
+        allow create: if request.auth != null
+          && request.resource.data.keys().hasOnly(['uid', 'from', 'text', 'createdAt', 'reported'])
+          && request.resource.data.keys().hasAll(['uid', 'from', 'text', 'createdAt', 'reported'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 1000
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.reported == false
+          && chatStatusOpen(get(/databases/$(database)/documents/orders/$(orderId)).data)
+          && (
+            // Sipariş sahibi: randevu bitişinden önce
+            (request.resource.data.from == 'user'
+              && get(/databases/$(database)/documents/orders/$(orderId)).data.uid == request.auth.uid
+              && request.time < appointmentEnd(get(/databases/$(database)/documents/orders/$(orderId)).data))
+            // Admin: buddy adına yazar (süre kontrolü yok, sipariş durumu açık olmalı)
+            || (request.resource.data.from == 'buddy' && isAdmin())
+          );
+
+        // Sipariş sahibi yalnızca mesajı 'reported' yapabilir (false → true), başka alan değiştiremez.
+        allow update: if request.auth != null
+          && get(/databases/$(database)/documents/orders/$(orderId)).data.uid == request.auth.uid
+          && resource.data.reported == false
+          && request.resource.data.reported == true
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reported']);
+
+        allow delete: if false;
+      }
+    }
+
+    // Admin 'Mesajlar' sekmesi: tüm siparişlerin mesajlarını collection group sorgusuyla okur.
+    match /{path=**}/messages/{messageId} {
+      allow read: if isAdmin();
     }
 
     // Destek / iade mesajları (Yardım ve İadeler ekranı)
@@ -105,7 +168,11 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid', 'userEmail', 'orderId', 'type', 'message', 'status', 'createdAt'])
         && request.resource.data.keys().hasAll(['uid', 'type', 'message', 'status', 'createdAt'])
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.type in ['help', 'refund']
+        && request.resource.data.type in ['help', 'refund', 'report']
+        // Mesaj bildirimi (report) kendi siparişine ait olmalı
+        && (request.resource.data.type != 'report'
+            || ('orderId' in request.resource.data
+                && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.uid == request.auth.uid))
         && request.resource.data.status == 'open'
         && request.resource.data.message is string
         && request.resource.data.message.size() > 0
