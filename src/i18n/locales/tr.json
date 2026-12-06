@@ -488,5 +488,75 @@
     "open_ai": "AI Asistan'ı aç",
     "more_services": "Hizmetlere dön",
     "go_home": "Ana sayfaya git"
+  },
+  "purchases": {
+    "title": "Satın Alımlarım",
+    "empty": "Henüz bir satın alımın yok.",
+    "browse": "Hizmetlere göz at",
+    "load_error": "Satın alımlar yüklenemedi: {error}",
+    "order_no": "Sipariş no: {no}",
+    "detail_title": "Sipariş ayrıntıları",
+    "status": {
+      "pending": "Bekliyor",
+      "paid": "Ödendi",
+      "completed": "Tamamlandı",
+      "cancelled": "İptal edildi",
+      "refund_requested": "İade talep edildi",
+      "refunded": "İade edildi"
+    },
+    "status_label": "Durum",
+    "amount": "Tutar",
+    "date": "Tarih",
+    "appointment": "Randevu",
+    "buddy": "Buddy",
+    "note": "Notun",
+    "included": "İçerik",
+    "ai_questions": "{count} ek AI sorusu",
+    "doc_analysis": "{count} belge analizi",
+    "request_refund": "İade talep et",
+    "refund_pending": "İade talebin alındı. Ekibimiz inceleyecek.",
+    "not_found": "Bu sipariş bulunamadı."
+  },
+  "payments": {
+    "title": "Ödeme Geçmişi",
+    "empty": "Henüz ödeme yok.",
+    "total_spent": "Toplam harcama",
+    "receipt": "Makbuz",
+    "free_note": "Ücretsiz talepler listelenmez."
+  },
+  "help": {
+    "title": "Yardım ve İadeler",
+    "faq_title": "Sık sorulan sorular",
+    "faq1_q": "İade nasıl işler?",
+    "faq1_a": "\"İade talep et\" bölümünden siparişi seçip nedenini yaz. Ekibimiz her talebi inceler. Kullanılmış haklar iade edilemez.",
+    "faq2_q": "Bu ücret resmî başvuru harcı mı?",
+    "faq2_a": "Hayır. Ücret yalnızca PoliLingo destek hizmeti içindir. Resmî başvuru harcı değildir ve başvurunun kabulünü garanti etmez.",
+    "faq3_q": "Satın alımlarımı nerede görürüm?",
+    "faq3_a": "Profil menüsünden Satın Alımlarım'ı açarak tüm siparişlerini ve durumlarını görebilirsin.",
+    "faq4_q": "Ekiple nasıl iletişime geçerim?",
+    "faq4_a": "Aşağıdan bize mesaj gönder. En kısa sürede yanıtlarız.",
+    "contact_title": "Bize ulaş",
+    "message_hint": "Sorunu veya sorunun ayrıntılarını anlat…",
+    "send": "Mesaj gönder",
+    "sent": "Mesajın gönderildi. Ekibimiz yakında yanıtlayacak.",
+    "message_required": "Lütfen bir mesaj yaz.",
+    "send_error": "Gönderilemedi: {error}",
+    "refund_title": "İade talep et",
+    "refund_choose": "Siparişi seç",
+    "refund_none": "İade edilebilecek bir siparişin yok.",
+    "refund_reason_hint": "İade istemenin nedeni nedir?",
+    "refund_send": "İade talep et",
+    "refund_sent": "İade talebin alındı.",
+    "refund_select": "Lütfen bir sipariş seç.",
+    "requests_title": "Taleplerim",
+    "requests_empty": "Henüz bir talep göndermedin.",
+    "type": {
+      "help": "Yardım",
+      "refund": "İade"
+    },
+    "request_status": {
+      "open": "Açık",
+      "resolved": "Çözüldü"
+    }
   }
 }

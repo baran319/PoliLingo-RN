@@ -119,6 +119,24 @@ export function ProfileDrawer({ visible, onClose, user, profile, displayName, in
             title={t('services.title')}
             onPress={() => go('/services')}
           />
+          <ActionTile
+            icon={<Ionicons name="receipt-outline" size={22} color={AppColors.primaryDark} />}
+            color={AppColors.primaryDark}
+            title={t('purchases.title')}
+            onPress={() => go('/purchases')}
+          />
+          <ActionTile
+            icon={<Ionicons name="card-outline" size={22} color={AppColors.primaryDark} />}
+            color={AppColors.primaryDark}
+            title={t('payments.title')}
+            onPress={() => go('/payments')}
+          />
+          <ActionTile
+            icon={<Ionicons name="help-buoy-outline" size={22} color={AppColors.primaryDark} />}
+            color={AppColors.primaryDark}
+            title={t('help.title')}
+            onPress={() => go('/help')}
+          />
           {profile?.role === 'admin' ? (
             <ActionTile
               icon={<Ionicons name="shield-checkmark-outline" size={22} color={AppColors.primaryDark} />}

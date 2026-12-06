@@ -245,5 +245,75 @@
     "open_ai": "Abrir el asistente de IA",
     "more_services": "Volver a servicios",
     "go_home": "Ir al inicio"
+  },
+  "purchases": {
+    "title": "Mis compras",
+    "empty": "Aún no tienes compras.",
+    "browse": "Ver servicios",
+    "load_error": "No se pudieron cargar las compras: {error}",
+    "order_no": "Pedido n.º {no}",
+    "detail_title": "Detalles del pedido",
+    "status": {
+      "pending": "Pendiente",
+      "paid": "Pagado",
+      "completed": "Completado",
+      "cancelled": "Cancelado",
+      "refund_requested": "Reembolso solicitado",
+      "refunded": "Reembolsado"
+    },
+    "status_label": "Estado",
+    "amount": "Importe",
+    "date": "Fecha",
+    "appointment": "Cita",
+    "buddy": "Buddy",
+    "note": "Tu nota",
+    "included": "Incluye",
+    "ai_questions": "{count} preguntas adicionales de IA",
+    "doc_analysis": "{count} análisis de documentos",
+    "request_refund": "Solicitar reembolso",
+    "refund_pending": "Hemos recibido tu solicitud de reembolso. Nuestro equipo la revisará.",
+    "not_found": "No se encontró este pedido."
+  },
+  "payments": {
+    "title": "Historial de pagos",
+    "empty": "Aún no hay pagos.",
+    "total_spent": "Total gastado",
+    "receipt": "Recibo",
+    "free_note": "Las solicitudes gratuitas no se listan."
+  },
+  "help": {
+    "title": "Ayuda y reembolsos",
+    "faq_title": "Preguntas frecuentes",
+    "faq1_q": "¿Cómo funcionan los reembolsos?",
+    "faq1_a": "Elige un pedido en «Solicitar reembolso» y cuéntanos el motivo. Nuestro equipo revisa cada solicitud. Los créditos ya utilizados no se pueden reembolsar.",
+    "faq2_q": "¿Esta tarifa es una tasa oficial de solicitud?",
+    "faq2_a": "No. La tarifa es solo para el apoyo de PoliLingo. No es una tasa oficial y no garantiza que se acepte una solicitud.",
+    "faq3_q": "¿Dónde veo mis compras?",
+    "faq3_a": "Abre Mis compras en el menú del perfil para ver todos tus pedidos y su estado.",
+    "faq4_q": "¿Cómo contacto con el equipo?",
+    "faq4_a": "Envíanos un mensaje abajo. Respondemos lo antes posible.",
+    "contact_title": "Contáctanos",
+    "message_hint": "Describe tu pregunta o problema…",
+    "send": "Enviar mensaje",
+    "sent": "Tu mensaje fue enviado. Nuestro equipo responderá pronto.",
+    "message_required": "Escribe un mensaje.",
+    "send_error": "No se pudo enviar: {error}",
+    "refund_title": "Solicitar reembolso",
+    "refund_choose": "Elige el pedido",
+    "refund_none": "No tienes pedidos reembolsables.",
+    "refund_reason_hint": "¿Por qué quieres un reembolso?",
+    "refund_send": "Solicitar reembolso",
+    "refund_sent": "Hemos recibido tu solicitud de reembolso.",
+    "refund_select": "Elige un pedido.",
+    "requests_title": "Mis solicitudes",
+    "requests_empty": "Aún no has enviado solicitudes.",
+    "type": {
+      "help": "Ayuda",
+      "refund": "Reembolso"
+    },
+    "request_status": {
+      "open": "Abierta",
+      "resolved": "Resuelta"
+    }
   }
 }

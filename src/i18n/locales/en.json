@@ -488,5 +488,75 @@
     "open_ai": "Open AI Assistant",
     "more_services": "Back to services",
     "go_home": "Go to Home"
+  },
+  "purchases": {
+    "title": "My Purchases",
+    "empty": "You have no purchases yet.",
+    "browse": "Browse services",
+    "load_error": "Purchases could not be loaded: {error}",
+    "order_no": "Order no. {no}",
+    "detail_title": "Order details",
+    "status": {
+      "pending": "Pending",
+      "paid": "Paid",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "refund_requested": "Refund requested",
+      "refunded": "Refunded"
+    },
+    "status_label": "Status",
+    "amount": "Amount",
+    "date": "Date",
+    "appointment": "Appointment",
+    "buddy": "Buddy",
+    "note": "Your note",
+    "included": "Included",
+    "ai_questions": "{count} extra AI questions",
+    "doc_analysis": "{count} document analysis",
+    "request_refund": "Request a refund",
+    "refund_pending": "Your refund request was received. Our team will review it.",
+    "not_found": "This order could not be found."
+  },
+  "payments": {
+    "title": "Payment History",
+    "empty": "No payments yet.",
+    "total_spent": "Total spent",
+    "receipt": "Receipt",
+    "free_note": "Free requests are not listed."
+  },
+  "help": {
+    "title": "Help & Refunds",
+    "faq_title": "Frequently asked questions",
+    "faq1_q": "How do refunds work?",
+    "faq1_a": "Choose an order under \"Request a refund\" and tell us why. Our team reviews every request. Credits that were already used cannot be refunded.",
+    "faq2_q": "Is the fee an official application fee?",
+    "faq2_a": "No. The fee is only for PoliLingo support. It is not an official application fee and does not guarantee that an application will be accepted.",
+    "faq3_q": "Where can I see my purchases?",
+    "faq3_a": "Open My Purchases from your profile menu to see every order and its status.",
+    "faq4_q": "How do I contact the team?",
+    "faq4_a": "Send us a message below. We answer as soon as possible.",
+    "contact_title": "Contact us",
+    "message_hint": "Describe your question or problem…",
+    "send": "Send message",
+    "sent": "Your message was sent. Our team will reply soon.",
+    "message_required": "Please write a message.",
+    "send_error": "Could not send: {error}",
+    "refund_title": "Request a refund",
+    "refund_choose": "Choose the order",
+    "refund_none": "You have no orders that can be refunded.",
+    "refund_reason_hint": "Why would you like a refund?",
+    "refund_send": "Request refund",
+    "refund_sent": "Your refund request was received.",
+    "refund_select": "Please choose an order.",
+    "requests_title": "My requests",
+    "requests_empty": "You have not sent any requests yet.",
+    "type": {
+      "help": "Help",
+      "refund": "Refund"
+    },
+    "request_status": {
+      "open": "Open",
+      "resolved": "Resolved"
+    }
   }
 }

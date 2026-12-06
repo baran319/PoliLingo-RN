@@ -6,6 +6,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { OrdersTab } from '@/features/admin/OrdersTab';
 import { ServicesTab } from '@/features/admin/ServicesTab';
 import { SummaryTab } from '@/features/admin/SummaryTab';
+import { SupportTab } from '@/features/admin/SupportTab';
 import { useIsAdmin } from '@/features/services/useIsAdmin';
 import { useAuthStore } from '@/store/authStore';
 import { AppColors, FontFamily } from '@/theme';
@@ -13,6 +14,7 @@ import { AppColors, FontFamily } from '@/theme';
 const TABS = [
   { key: 'services', label: 'Hizmetler' },
   { key: 'orders', label: 'Siparişler' },
+  { key: 'support', label: 'Destek' },
   { key: 'summary', label: 'Özet' },
 ] as const;
 type Tab = (typeof TABS)[number]['key'];
@@ -46,7 +48,7 @@ export default function AdminScreen() {
           );
         })}
       </View>
-      <View style={{ flex: 1 }}>{tab === 'services' ? <ServicesTab /> : tab === 'orders' ? <OrdersTab /> : <SummaryTab />}</View>
+      <View style={{ flex: 1 }}>{tab === 'services' ? <ServicesTab /> : tab === 'orders' ? <OrdersTab /> : tab === 'support' ? <SupportTab /> : <SummaryTab />}</View>
     </View>
   );
 }

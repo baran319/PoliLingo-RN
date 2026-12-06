@@ -245,5 +245,75 @@
     "open_ai": "Ouvrir l'assistant IA",
     "more_services": "Retour aux services",
     "go_home": "Aller à l'accueil"
+  },
+  "purchases": {
+    "title": "Mes achats",
+    "empty": "Vous n'avez encore aucun achat.",
+    "browse": "Parcourir les services",
+    "load_error": "Impossible de charger les achats : {error}",
+    "order_no": "Commande n° {no}",
+    "detail_title": "Détails de la commande",
+    "status": {
+      "pending": "En attente",
+      "paid": "Payée",
+      "completed": "Terminée",
+      "cancelled": "Annulée",
+      "refund_requested": "Remboursement demandé",
+      "refunded": "Remboursée"
+    },
+    "status_label": "Statut",
+    "amount": "Montant",
+    "date": "Date",
+    "appointment": "Rendez-vous",
+    "buddy": "Buddy",
+    "note": "Votre note",
+    "included": "Inclus",
+    "ai_questions": "{count} questions IA supplémentaires",
+    "doc_analysis": "{count} analyse de document",
+    "request_refund": "Demander un remboursement",
+    "refund_pending": "Votre demande de remboursement a été reçue. Notre équipe va l'examiner.",
+    "not_found": "Cette commande est introuvable."
+  },
+  "payments": {
+    "title": "Historique des paiements",
+    "empty": "Aucun paiement pour le moment.",
+    "total_spent": "Total dépensé",
+    "receipt": "Reçu",
+    "free_note": "Les demandes gratuites ne sont pas listées."
+  },
+  "help": {
+    "title": "Aide et remboursements",
+    "faq_title": "Questions fréquentes",
+    "faq1_q": "Comment fonctionnent les remboursements ?",
+    "faq1_a": "Choisissez une commande dans « Demander un remboursement » et indiquez la raison. Notre équipe examine chaque demande. Les crédits déjà utilisés ne sont pas remboursables.",
+    "faq2_q": "Ces frais sont-ils des frais officiels de dossier ?",
+    "faq2_a": "Non. Ces frais concernent uniquement l'assistance PoliLingo. Ce ne sont pas des frais officiels et ils ne garantissent pas l'acceptation d'une demande.",
+    "faq3_q": "Où voir mes achats ?",
+    "faq3_a": "Ouvrez Mes achats depuis le menu du profil pour voir toutes vos commandes et leur statut.",
+    "faq4_q": "Comment contacter l'équipe ?",
+    "faq4_a": "Envoyez-nous un message ci-dessous. Nous répondons dès que possible.",
+    "contact_title": "Nous contacter",
+    "message_hint": "Décrivez votre question ou votre problème…",
+    "send": "Envoyer le message",
+    "sent": "Votre message a été envoyé. Notre équipe répondra bientôt.",
+    "message_required": "Veuillez écrire un message.",
+    "send_error": "Échec de l'envoi : {error}",
+    "refund_title": "Demander un remboursement",
+    "refund_choose": "Choisir la commande",
+    "refund_none": "Vous n'avez aucune commande remboursable.",
+    "refund_reason_hint": "Pourquoi souhaitez-vous un remboursement ?",
+    "refund_send": "Demander le remboursement",
+    "refund_sent": "Votre demande de remboursement a été reçue.",
+    "refund_select": "Veuillez choisir une commande.",
+    "requests_title": "Mes demandes",
+    "requests_empty": "Vous n'avez encore envoyé aucune demande.",
+    "type": {
+      "help": "Aide",
+      "refund": "Remboursement"
+    },
+    "request_status": {
+      "open": "Ouverte",
+      "resolved": "Résolue"
+    }
   }
 }
