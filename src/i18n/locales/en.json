@@ -406,7 +406,11 @@
     "context_documents": "Documents",
     "quick_help": "I Need Help!",
     "copy": "Copy",
-    "call": "Call"
+    "call": "Call",
+    "emergency_ambulance": "Emergency & Ambulance",
+    "mhrs": "MHRS – Hospital appointments",
+    "yimer": "YİMER – Support for foreigners",
+    "use_112_note": "For police, fire and gendarmerie, also call 112."
   },
   "community": {
     "title": "Community",

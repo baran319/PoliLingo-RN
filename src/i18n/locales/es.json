@@ -373,5 +373,12 @@
     "report_title": "¿Denunciar este mensaje?",
     "report_body": "Nuestro equipo revisará esta conversación. Úsalo solo para mensajes inapropiados o inseguros.",
     "report_done": "Gracias, tu denuncia fue enviada."
+  },
+  "sos": {
+    "emergency_ambulance": "Emergencias y ambulancia",
+    "mhrs": "MHRS – Citas hospitalarias",
+    "yimer": "YİMER – Apoyo a extranjeros",
+    "poison_help": "Centro de toxicología",
+    "use_112_note": "Para policía, bomberos y gendarmería, llama también al 112."
   }
 }

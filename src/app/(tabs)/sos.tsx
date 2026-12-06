@@ -8,13 +8,12 @@ import { TurkishPhraseCards } from '@/features/phrases/TurkishPhraseCards';
 import { showToast } from '@/store/toastStore';
 import { AppColors, FontFamily } from '@/theme';
 
+// 110/155/156 Türkiye'de 112'ye bağlandı (İçişleri Bakanlığı, 2021): kartlar kaldırıldı, altta not var.
 const NUMBERS = [
-  { number: '112', label: 'sos.general_emergency', icon: '🆘', color: '#D32F2F' },
-  { number: '155', label: 'sos.police', icon: '👮', color: '#1565C0' },
-  { number: '110', label: 'sos.fire', icon: '🚒', color: '#E65100' },
-  { number: '112', label: 'sos.ambulance', icon: '🚑', color: '#2E7D32' },
-  { number: '156', label: 'sos.gendarmerie', icon: '🛡️', color: '#6A1B9A' },
-  { number: '182', label: 'sos.poison_help', icon: '☠️', color: '#4E342E' },
+  { number: '112', label: 'sos.emergency_ambulance', icon: '🆘', color: '#D32F2F' },
+  { number: '114', label: 'sos.poison_help', icon: '☠️', color: '#4E342E' },
+  { number: '182', label: 'sos.mhrs', icon: '📅', color: '#00838F' },
+  { number: '157', label: 'sos.yimer', icon: '🌐', color: '#00695C' },
 ];
 
 const HOSPITALS = [
@@ -69,6 +68,7 @@ export default function SosScreen() {
             </Pressable>
           ))}
         </View>
+        <Text style={styles.note}>{t('sos.use_112_note')}</Text>
 
         <TurkishPhraseCards />
 
@@ -121,6 +121,7 @@ export default function SosScreen() {
 }
 
 const styles = StyleSheet.create({
+  note: { fontFamily: FontFamily.regular, fontSize: 12, lineHeight: 18, color: AppColors.textSecondary, marginTop: -4 },
   screen: { flex: 1, backgroundColor: AppColors.background },
   bar: { backgroundColor: AppColors.surface },
   barRow: { height: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },

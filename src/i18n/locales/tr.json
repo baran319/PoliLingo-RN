@@ -406,7 +406,11 @@
     "context_documents": "Belgeler",
     "quick_help": "Yardıma İhtiyacım Var!",
     "copy": "Kopyala",
-    "call": "Ara"
+    "call": "Ara",
+    "emergency_ambulance": "Acil ve Ambulans",
+    "mhrs": "MHRS – Hastane randevusu",
+    "yimer": "YİMER – Yabancılar için destek",
+    "use_112_note": "Polis, itfaiye ve jandarma için de 112'yi arayın."
   },
   "community": {
     "title": "Topluluk",

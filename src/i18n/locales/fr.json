@@ -373,5 +373,12 @@
     "report_title": "Signaler ce message ?",
     "report_body": "Notre équipe examinera cette conversation. À utiliser uniquement pour les messages inappropriés ou dangereux.",
     "report_done": "Merci, votre signalement a été envoyé."
+  },
+  "sos": {
+    "emergency_ambulance": "Urgences et ambulance",
+    "mhrs": "MHRS – Rendez-vous à l’hôpital",
+    "yimer": "YİMER – Aide aux étrangers",
+    "poison_help": "Centre antipoison",
+    "use_112_note": "Pour la police, les pompiers et la gendarmerie, appelez aussi le 112."
   }
 }
