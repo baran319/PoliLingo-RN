@@ -331,5 +331,28 @@
     "no_slots": "Aucun créneau libre ce jour-là.",
     "booked": "Complet",
     "pick_buddy_first": "Choisissez d'abord un buddy."
+  },
+  "ai": {
+    "quota_line": "Gratuit aujourd'hui : {free}/{max} · Supplémentaire : {extra}",
+    "quota_exhausted": "Vous avez utilisé toutes les questions gratuites du jour et n'avez plus de questions supplémentaires. Prenez un pack de questions pour continuer.",
+    "buy_pack": "Pack de 50 questions",
+    "quota_error": "Impossible de vérifier votre quota de questions. Réessayez.",
+    "advanced_help": "Obtenir de l'aide avancée",
+    "camera": "Appareil photo",
+    "file": "Choisir un fichier",
+    "photo": "Photo",
+    "camera_denied": "L'autorisation de l'appareil photo est nécessaire pour prendre une photo.",
+    "doc_need_credit": "L'analyse de documents est un service payant. Prenez un crédit d'analyse, puis envoyez une photo ou un fichier de votre document.",
+    "buy_doc": "Obtenir l'analyse de document",
+    "doc_result_title": "Analyse du document (exemple)",
+    "doc_translation_title": "Traduction",
+    "doc_translation": "Exemple : « Votre dossier a bien été reçu. Veuillez apporter les documents originaux à votre rendez-vous. »",
+    "doc_explain_title": "Ce que cela signifie",
+    "doc_explain": "Ce type de courrier confirme généralement la réception du dossier et indique la marche à suivre.",
+    "doc_checklist_title": "À faire",
+    "doc_check_1": "Vérifiez la date et le lieu du rendez-vous",
+    "doc_check_2": "Préparez votre passeport et les documents originaux",
+    "doc_check_3": "Gardez une copie de ce courrier avec vous",
+    "doc_disclaimer": "Ceci est un résultat d'exemple fixe. Votre fichier n'a pas été envoyé ni conservé. Ce n'est pas un avis juridique ; consultez les sources officielles."
   }
 }

@@ -331,5 +331,28 @@
     "no_slots": "No hay horas libres este día.",
     "booked": "Ocupado",
     "pick_buddy_first": "Primero elige un buddy."
+  },
+  "ai": {
+    "quota_line": "Gratis hoy: {free}/{max} · Extra: {extra}",
+    "quota_exhausted": "Has usado todas las preguntas gratuitas de hoy y no te quedan extra. Consigue un paquete de preguntas para seguir.",
+    "buy_pack": "Paquete de 50 preguntas",
+    "quota_error": "No se pudo comprobar tu cupo de preguntas. Inténtalo de nuevo.",
+    "advanced_help": "Obtener ayuda avanzada",
+    "camera": "Cámara",
+    "file": "Elegir archivo",
+    "photo": "Foto",
+    "camera_denied": "Se necesita permiso de cámara para hacer una foto.",
+    "doc_need_credit": "El análisis de documentos es un servicio de pago. Consigue un crédito de análisis y luego envía una foto o archivo de tu documento.",
+    "buy_doc": "Obtener análisis de documento",
+    "doc_result_title": "Análisis del documento (ejemplo)",
+    "doc_translation_title": "Traducción",
+    "doc_translation": "Ejemplo: «Su solicitud ha sido recibida. Traiga los documentos originales a su cita.»",
+    "doc_explain_title": "Qué significa",
+    "doc_explain": "Este tipo de carta suele confirmar que se recibió la solicitud e indica el siguiente paso.",
+    "doc_checklist_title": "Qué hacer",
+    "doc_check_1": "Comprueba la fecha y el lugar de la cita",
+    "doc_check_2": "Prepara tu pasaporte y los documentos originales",
+    "doc_check_3": "Lleva contigo una copia de esta carta",
+    "doc_disclaimer": "Este es un resultado de ejemplo fijo. Tu archivo no se subió ni se guardó. No es asesoramiento legal; consulta las fuentes oficiales."
   }
 }
