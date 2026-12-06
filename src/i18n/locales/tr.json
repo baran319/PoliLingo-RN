@@ -426,7 +426,16 @@
       "description": "Toplu taşıma kartınızı hazırlayın",
       "step_1": "İstanbulkart türünü seçip alın",
       "step_2": "Öğrenci indirimine uygunluğunuzu kontrol edin",
-      "step_3": "Kartınıza bakiye yükleyip kullanmaya başlayın"
+      "step_3": "Kartınıza bakiye yükleyip kullanmaya başlayın",
+      "duration": "30 dakika",
+      "doc_1": "Öğrenci kimliği (mavi öğrenci kartı için)",
+      "doc_2": "Pasaport",
+      "doc_3": "Kart ihraççısının kabul ettiği ödeme yöntemi",
+      "step_1_desc": "Güncel kart türlerini ve fiyatlarını İstanbulkart’ın resmî kanallarından kontrol et.",
+      "step_2_desc": "Öğrenci indirimi için güncel koşulları ve başvuru gereksinimlerini İstanbulkart’ın resmî internet sitesinden kontrol et.",
+      "step_3_desc": "Resmî yükleme kanallarını kullan ve yolculuktan önce güncel ücret tarifelerini kontrol et.",
+      "source_1": "İstanbulkart resmî internet sitesi",
+      "source_2": "İstanbul Büyükşehir Belediyesi (İBB)"
     }
   },
   "sos": {

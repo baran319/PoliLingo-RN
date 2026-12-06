@@ -426,7 +426,16 @@
       "description": "Set up your public transport card",
       "step_1": "Choose and get an Istanbulkart",
       "step_2": "Check student discount eligibility",
-      "step_3": "Top up and start using your card"
+      "step_3": "Top up and start using your card",
+      "duration": "30 minutes",
+      "doc_1": "Student ID (for blue student card)",
+      "doc_2": "Passport",
+      "doc_3": "Payment method accepted by the card issuer",
+      "step_1_desc": "Check current card types and prices through Istanbulkart’s official channels.",
+      "step_2_desc": "Check current eligibility and application requirements on the official Istanbulkart website.",
+      "step_3_desc": "Use official top-up channels and check current fares before travelling.",
+      "source_1": "Istanbulkart official website",
+      "source_2": "Istanbul Metropolitan Municipality"
     }
   },
   "sos": {
