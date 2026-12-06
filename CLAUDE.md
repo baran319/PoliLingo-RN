@@ -29,6 +29,11 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
 ## Firestore / Storage şeması (Flutter ile birebir aynı, Flutter da aynı DB'yi kullanıyor)
 - `users/{uid}`: uid, firstName, lastName, displayName, email, country, university, city, photoURL, createdAt, updatedAt, `savedGuides` (rehber id dizisi, arrayUnion/arrayRemove), `progress.{trackId|progressKey}.{completedSteps, checkedDocuments?, updatedAt}`
 - `student_spots`: city, name, category, address, rating, visitedAt (Timestamp), createdAt
+- Bölüm 0 (docs/DEMO_PLANI.md, işlem başı ücretlendirme) — yeni, Flutter bunları kullanmaz:
+  - `users/{uid}`: ek alanlar `role` (`"admin"`, yalnızca konsoldan elle), `credits` (`aiQuestions`, `documentAnalysis`), `aiDaily` (`date`, `used`)
+  - `services/{id}`: name/description (6 dil haritası), category, unit, price, currency, durationMinutes, active, order, delivery, grants, relatedGuideId, relatedBuddyId (`src/features/services/`)
+  - `orders/{id}`: uid, userName, userEmail, serviceId, serviceName, unit, price, currency, grants, status, createdAt, updatedAt, paidAt, appointment, note (hizmet adı ve fiyatı sipariş anındaki kopya)
+  - Yeni kural taslağı: `docs/firestore.rules` (tam dosya değil; mevcut kurallarla birleştirilecek)
 - Storage: `profile_photos/{uid}/profile`
 
 ## Rotalar (Flutter router)
@@ -50,6 +55,8 @@ go_router→expo-router · riverpod→zustand · easy_localization→i18next+rea
   - [x] 4D SOS (`(tabs)/sos.tsx`, ifade kartları burada), AI (`(tabs)/ai.tsx`, sahte sohbet 1.4 sn gecikme + anahtar kelime yanıtı), Community (`src/app/community.tsx`, veri `src/data/community.ts`; Home 'Hızlı Erişim'de kart)
 
 - [x] Aşama 5: toparlama (dev-check ve ComingSoon silindi, README.md yazıldı, genel kontrol)
+
+- [ ] Bölüm 0 / Aşama A (altyapı): [x] A1 tipler + seed (6 dil) + servis fonksiyonları + kural taslağı · [ ] A2 yönetici paneli (`/admin`, yalnızca Türkçe)
 
 ## Notlar
 - Arapça RTL: `I18nManager.forceRTL` tam etki için uygulama yeniden başlatması ister.

@@ -1,0 +1,102 @@
+// PoliLingo: Firestore güvenlik kuralları (TAM dosya, konsola olduğu gibi yapıştırılır).
+//
+// Enes'in mevcut kuralları (users, student_spots) korunarak Bölüm 0 (işlem başı
+// ücretlendirme) kuralları eklendi. Tek değişiklik: users belgesinde `role` alanını
+// kullanıcı artık kendisi ekleyemez/değiştiremez (yoksa herkes kendini admin yapabilirdi).
+// Flutter uygulaması `role` alanını hiç yazmadığı için bu değişiklik onu etkilemez.
+//
+// Admin yapmak: Firebase Console → Firestore → users/{uid} belgesine elle `role: "admin"`
+// (string) eklenir. Konsol kurallara tabi değildir.
+//
+// DEMO NOTU: `users/{uid}.credits` istemciden yazılabilir. Gerçek ödemeye geçerken hak ekleme
+// ve sipariş durumu sunucuya (Cloud Functions) taşınmalı, yoksa kullanıcı kendine hak yazabilir.
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Admin: users/{uid}.role == 'admin'
+    function isAdmin() {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') == 'admin';
+    }
+
+    // Kullanıcı koleksiyonu (Enes'in kuralı + role koruması)
+    match /users/{userId} {
+      allow read: if request.auth != null
+                  && request.auth.uid == userId;
+
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && !('role' in request.resource.data);
+
+      allow update: if request.auth != null
+                    && request.auth.uid == userId
+                    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']);
+
+      allow delete: if false;
+    }
+
+    // Öğrenci mekanları koleksiyonu (Enes'in kuralı, değişmedi)
+    match /student_spots/{spotId} {
+
+      allow read: if request.auth != null;
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'city',
+          'name',
+          'category',
+          'address',
+          'rating',
+          'visitedAt',
+          'createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.address is string
+        && request.resource.data.address.size() <= 160
+        && request.resource.data.rating is number
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5;
+
+      allow update, delete: if false;
+    }
+
+    // Hizmet kataloğu: herkes okur, sadece admin yazar
+    match /services/{serviceId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Siparişler
+    match /orders/{orderId} {
+      // Kullanıcı yalnızca kendi adına, 'pending' veya 'paid' durumunda sipariş açar.
+      // Fiyat, services kaydındaki güncel fiyatla aynı olmalı (fiyatı kullanıcı belirleyemez).
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status in ['pending', 'paid']
+        && exists(/databases/$(database)/documents/services/$(request.resource.data.serviceId))
+        && get(/databases/$(database)/documents/services/$(request.resource.data.serviceId)).data.price
+             == request.resource.data.price;
+
+      // Kullanıcı kendi siparişlerini, admin hepsini okur.
+      // Not: Kullanıcı tarafındaki liste sorguları where('uid', '==', uid) içermeli.
+      allow read: if isAdmin()
+        || (request.auth != null && resource.data.uid == request.auth.uid);
+
+      // Admin her şeyi günceller. Kullanıcı yalnızca kendi siparişinin durumunu
+      // 'refund_requested' veya 'cancelled' yapabilir, başka alan değiştiremez.
+      allow update: if isAdmin() || (
+        request.auth != null
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.status in ['refund_requested', 'cancelled']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+      );
+
+      allow delete: if false;
+    }
+
+  }
+}
